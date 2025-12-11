@@ -6,7 +6,7 @@
 #    By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/05 12:28:23 by oelfarsa          #+#    #+#              #
-#    Updated: 2025/12/08 14:58:59 by oelfarsa         ###   ########.fr        #
+#    Updated: 2025/12/11 10:27:18 by oelfarsa         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,6 +18,7 @@ SRCS = push_swap.c \
 		ft_strlen.c \
 		ft_putstr.c \
 		ft_split.c \
+		ft_atoi.c \
 
 OBJS = $(SRCS:%.c=%.o)
 

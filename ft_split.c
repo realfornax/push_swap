@@ -6,13 +6,13 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 12:22:43 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/08 14:46:52 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/10 17:38:09 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static size_t	count_words(const char *str)
+static size_t	count_words(const char *str, char c)
 {
 	size_t i;
 	size_t counter;
@@ -21,41 +21,90 @@ static size_t	count_words(const char *str)
 	counter = 0;
 	while (str[i])
 	{
-		if (str[i] && str[i + 1] == ' ' && str[i + 1] != ' ')
-			counter++;
+		if (str[i] != c)
+		{
+			if (str[i + 1] == c || !str[i + 1])
+				counter++;
+		}
 		i++;
 	}
 	return (counter);
 }
 
-static char	*ft_substr(const char *str)
+static void	free_array(char **alloc)
 {
-	
-}
-
-static char	**fill_array(const char *str)
-{
-	char	**array;
-	char	*string;
 	size_t	i;
-
-	array = malloc(ft_strlen(str) + 1);
-	if (!array)
-		return (NULL);
+	
 	i = 0;
-	while (str[i])
+	while (alloc[i])
 	{
-		if (str[i] != ' ')
-			string[i] = str[i];
-		if (str[i] == ' ' && str[i + 1])
-		{
-			string[i] = '\0';
-		}
+		free(alloc[i]);
 		i++;
 	}
+	free(alloc);
 }
 
-char    **ft_split(const char *str)
+static char	*ft_substr(const char *str, size_t start, size_t l)
 {
-    
+	size_t	i;
+	char	*sub;
+
+	if (!str)
+		return (NULL);
+	if (start >= ft_strlen(str))
+		return (malloc(0));
+	if (l > ft_strlen(str) - start)
+		l = ft_strlen(str) - start;
+	sub = malloc(l + 1);
+	if (!sub)
+		return (NULL);
+	i = 0;
+	while (str[i] && i < l)
+	{
+		sub[i] = str[start + i];
+		i++;
+	}
+	sub[i] = '\0';
+	return (sub);
+}
+
+static char	**fill_array(char **array, const char *str, char c)
+{
+	size_t	start;
+	size_t	i;
+	size_t	j;
+
+	i = 0;
+	j = 0;
+	while (str[i])
+	{
+		while (str[i] && str[i] == c)
+			i++;
+		if (!str[i])
+			break ;
+		start = i;
+		while (str[i] && str[i] != c)
+			i++;
+		array[j] = ft_substr(str, start, i - start);
+		if (!array[j])
+			return (free_array(array), NULL);
+		j++;
+	}
+	array[j] = NULL;
+	return (array);
+}
+
+char	**ft_split(const char *str, char c)
+{
+    char	**alloc;
+
+	if (!str)
+		return (NULL);
+	alloc = malloc(sizeof(char *) * (count_words(str, c) + 1));
+	if (!alloc)
+		return (NULL);
+	alloc = fill_array(alloc, str, c);
+	if (!alloc)
+		return (free_array(alloc), NULL);
+	return (alloc);
 }
