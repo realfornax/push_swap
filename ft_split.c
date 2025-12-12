@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 12:22:43 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/10 17:38:09 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/12 09:13:59 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,9 @@ static size_t	count_words(const char *str, char c)
 	counter = 0;
 	while (str[i])
 	{
-		if (str[i] != c)
-		{
-			if (str[i + 1] == c || !str[i + 1])
+		if ((str[i] != c) &&
+			(str[i + 1] == c || !str[i + 1]))
 				counter++;
-		}
 		i++;
 	}
 	return (counter);
