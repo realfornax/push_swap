@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 08:51:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/12 13:04:10 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/12 15:12:19 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,32 +43,31 @@ static int check_digit(const char *str)
 	return (1);
 }
 
-static t_stack *create_node(void *content)
-{
-	t_stack *node;
+// static t_stack *create_node(int content)
+// {
+// 	t_stack *node;
 
-	node = malloc(sizeof(t_stack));
-	if (!node)
-		return (NULL);
-	node->index = 0;
-	node->content = content;
-	node->next = NULL;
-	node->prev = NULL;
-	return (node);
-}
+// 	node = malloc(sizeof(t_stack));
+// 	if (!node)
+// 		return (NULL);
+// 	node->index = 0;
+// 	node->content = content;
+// 	node->next = NULL;
+// 	node->prev = NULL;
+// 	return (node);
+// }
 
-static void push_stack(t_stack *list)
-{
-	t_stack *tmp;
+// static void push_stack(t_stack *list)
+// {
+// 	t_stack *tmp = NULL;
 
-	if (!list)
-		return ;
-	list = malloc(sizeof(t_stack));
-	if (!list)
-		return ;
-	tmp->content = list->content;
-	
-}
+// 	if (!list)
+// 		return ;
+// 	list = malloc(sizeof(t_stack));
+// 	if (!list)
+// 		return ;
+// 	tmp->content = list->content;
+// }
 
 int parsing(int ac, char *av[])
 {

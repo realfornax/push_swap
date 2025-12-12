@@ -6,11 +6,11 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 12:22:43 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/12 09:13:59 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/12 14:44:33 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "libft.h"
 
 static size_t	count_words(const char *str, char c)
 {
@@ -40,30 +40,6 @@ static void	free_array(char **alloc)
 		i++;
 	}
 	free(alloc);
-}
-
-static char	*ft_substr(const char *str, size_t start, size_t l)
-{
-	size_t	i;
-	char	*sub;
-
-	if (!str)
-		return (NULL);
-	if (start >= ft_strlen(str))
-		return (malloc(0));
-	if (l > ft_strlen(str) - start)
-		l = ft_strlen(str) - start;
-	sub = malloc(l + 1);
-	if (!sub)
-		return (NULL);
-	i = 0;
-	while (str[i] && i < l)
-	{
-		sub[i] = str[start + i];
-		i++;
-	}
-	sub[i] = '\0';
-	return (sub);
 }
 
 static char	**fill_array(char **array, const char *str, char c)

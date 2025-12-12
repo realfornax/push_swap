@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/12 09:07:24 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/12 15:10:20 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,9 @@ typedef struct s_stack
 
 # include <unistd.h>
 # include <stdlib.h>
+# include "libft/libft.h"
 
-size_t	ft_strlen(const char *str);
-void	ft_putstr(const char *str);
 long	ft_atoi(const char *str);
-char    **ft_split(const char *str, char c);
+int		parsing(int ac, char *av[]);
 
 #endif

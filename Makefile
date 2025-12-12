@@ -6,7 +6,7 @@
 #    By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/05 12:28:23 by oelfarsa          #+#    #+#              #
-#    Updated: 2025/12/11 10:27:18 by oelfarsa         ###   ########.fr        #
+#    Updated: 2025/12/12 15:17:23 by oelfarsa         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,25 +15,28 @@ HEADER = push_swap.h
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 SRCS = push_swap.c \
-		ft_strlen.c \
-		ft_putstr.c \
-		ft_split.c \
-		ft_atoi.c \
+		parsing.c \
+		atoi.c \
+
+LIBFT_DIR = libft
+LIBFT = $(LIBFT_DIR)/libft.a
 
 OBJS = $(SRCS:%.c=%.o)
 
-all: $(NAME)
+all: $(LIBFT) $(NAME)
 
-$(NAME):$(OBJS) $(HEADER)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+$(LIBFT):
+	@$(MAKE) -C $(LIBFT_DIR)
 
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+$(NAME): $(OBJS) $(HEADER)
+	$(CC) $(CFLAGS) -I$(LIBFT_DIR) $(OBJS) $(LIBFT) -o $(NAME)
 
 clean:
 	rm -rf $(OBJS)
+	@$(MAKE) clean -C $(LIBFT_DIR)
 
 fclean: clean
 	rm -rf $(NAME)
+	@$(MAKE) fclean -C $(LIBFT_DIR)
 
 re: fclean all

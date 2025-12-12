@@ -1,28 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putstr.c                                        :+:      :+:    :+:   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/07 14:06:30 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/10 17:19:20 by oelfarsa         ###   ########.fr       */
+/*   Created: 2025/12/05 14:12:29 by oelfarsa          #+#    #+#             */
+/*   Updated: 2025/12/12 15:07:37 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "libft.h"
 
-void	ft_putstr(const char *str)
+size_t	ft_strlen(const char *str)
 {
 	size_t	i;
-
-	if (!str)
-		return ;
+	
 	i = 0;
 	while(str[i])
-	{
-		write(1, &str[i], 1);
 		i++;
-	}
-	write(1, "\n", 1);
+	return (i);
 }
