@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+         #
+#    By: oelfarsa@student.1337.ma <oelfarsa>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/05 12:28:23 by oelfarsa          #+#    #+#              #
-#    Updated: 2025/12/12 15:17:23 by oelfarsa         ###   ########.fr        #
+#    Updated: 2025/12/16 23:02:32 by oelfarsa@st      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 SRCS = push_swap.c \
 		parsing.c \
-		atoi.c \
+		atol.c \
 
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a

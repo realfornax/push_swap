@@ -1,31 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_atoi.c                                          :+:      :+:    :+:   */
+/*   atol.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: oelfarsa@student.1337.ma <oelfarsa>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/11 09:49:42 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/11 11:39:40 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/16 23:18:14 by oelfarsa@st      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	check_overflow(int result, int digit, int sign)
-{
-	if ((sign == 1 && result > (INT_MAX - digit) / 10) 
-	    || (sign == -1 && -result < (INT_MIN + digit) / 10))
-		return (1);
-	return (0);
-}
+// static int	check_overflow(int result, int digit, int sign)
+// {
+// 	if ((sign == 1 && result > (INT_MAX - digit) / 10) 
+// 	    || (sign == -1 && -result < (INT_MIN + digit) / 10))
+// 		return (1);
+// 	return (0);
+// }
 
-long	ft_atoi(const char *str)
+long	ft_atol(const char *str)
 {
-	size_t	i;
-	int		digit;
+	int		i;
 	int		sign;
-	int		result;
+	long	result;
 
 	i = 0;
 	result = 0;
@@ -40,11 +39,8 @@ long	ft_atoi(const char *str)
 	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
-		digit = str[i] - '0';
-		if (check_overflow(result, digit, sign))
-			return ((long)1 << 32);
-		result = (result * 10) + digit;
+		result = (result * 10) + str[i] - '0';
 		i++;
 	}
-	return ((long)result * sign);
+	return (result * sign);
 }

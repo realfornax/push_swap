@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: oelfarsa@student.1337.ma <oelfarsa>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/12 15:10:20 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/16 23:04:09 by oelfarsa@st      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,10 @@ typedef struct s_stack
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <stdbool.h>
 # include "libft/libft.h"
 
-long	ft_atoi(const char *str);
+long	ft_atol(const char *str);
 int		parsing(int ac, char *av[]);
 
 #endif
