@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oelfarsa@student.1337.ma <oelfarsa>        +#+  +:+       +#+        */
+/*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/16 23:04:09 by oelfarsa@st      ###   ########.fr       */
+/*   Updated: 2025/12/18 11:33:53 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 
 typedef struct s_stack
 {
-	int				index;
+	size_t			index;
 	int				content;
 	struct s_stack	*next;
 	struct s_stack	*prev;
@@ -31,7 +31,6 @@ typedef struct s_stack
 
 # include <unistd.h>
 # include <stdlib.h>
-# include <stdbool.h>
 # include "libft/libft.h"
 
 long	ft_atol(const char *str);

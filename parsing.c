@@ -3,21 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   parsing.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: oelfarsa@student.1337.ma <oelfarsa>        +#+  +:+       +#+        */
+/*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 08:51:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/16 23:36:42 by oelfarsa@st      ###   ########.fr       */
+/*   Updated: 2025/12/18 12:01:37 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void free_array(char **array)
+static void	free_array(char **array)
 {
-	size_t i;
+	size_t	i;
 
 	i = 0;
-	while(array[i])
+	while (array[i])
 	{
 		free(array[i]);
 		i++;
@@ -25,7 +25,7 @@ static void free_array(char **array)
 	free(array);
 }
 
-static int check_digit(const char *str)
+static int	check_digit(const char *str)
 {
 	size_t	i;
 
@@ -43,7 +43,7 @@ static int check_digit(const char *str)
 	return (1);
 }
 
-int parsing(int ac, char *av[])
+int	parsing(int ac, char *av[])
 {
 	char	**array;
 	int		i;
@@ -58,8 +58,8 @@ int parsing(int ac, char *av[])
 		{
 			if (check_digit(array[j]) == 0)
 				return (free_array(array), 0);
-			if ((ft_atol(array[j]) > INT_MAX) 
-				|| (ft_atol(array[j]) < INT_MIN))
+			if (ft_atol(array[j]) > INT_MAX
+				|| ft_atol(array[j]) < INT_MIN)
 				return (free_array(array), 0);
 			ft_putstr(array[j]);
 			j++;

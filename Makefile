@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: oelfarsa@student.1337.ma <oelfarsa>        +#+  +:+       +#+         #
+#    By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/05 12:28:23 by oelfarsa          #+#    #+#              #
-#    Updated: 2025/12/16 23:02:32 by oelfarsa@st      ###   ########.fr        #
+#    Updated: 2025/12/18 12:03:08 by oelfarsa         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,6 +15,7 @@ HEADER = push_swap.h
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 SRCS = push_swap.c \
+		push_stack.c \
 		parsing.c \
 		atol.c \
 
