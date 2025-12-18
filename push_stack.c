@@ -6,13 +6,13 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 09:16:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/18 12:02:47 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/18 14:22:13 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stack	*create_node(size_t index, int content)
+t_stack	*create_node(unsigned int index, int content)
 {
 	t_stack *node;
 

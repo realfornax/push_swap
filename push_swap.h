@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/18 11:33:53 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/18 14:20:29 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 
 typedef struct s_stack
 {
-	size_t			index;
+	unsigned int	index;
 	int				content;
 	struct s_stack	*next;
 	struct s_stack	*prev;
