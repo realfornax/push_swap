@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 09:16:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/19 13:27:02 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/19 19:40:36 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,18 +23,6 @@ t_stack	*create_node(int content)
 	node->next = NULL;
 	node->prev = NULL;
 	return (node);
-}
-
-t_stack	*last_node(t_stack *stack)
-{
-	t_stack	*last;
-
-	if (!stack)
-		return (NULL);
-	last = stack;
-	while (last->next)
-		last = last->next;
-	return (last);
 }
 
 void	free_stack(t_stack **stack)
@@ -72,8 +60,6 @@ void	add_stack(t_stack **stack, t_stack *new)
 	else
 	{
 		node = (*stack)->prev;
-		if (node == NULL)
-			node = *stack;
 		node->next = new; 
 		new->next = *stack;
 		new->prev = node;

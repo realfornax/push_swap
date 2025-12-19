@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 08:51:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/19 12:37:51 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/19 19:39:51 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ t_stack	*parsing(int ac, char **av)
 	int		i;
 	size_t	j;
 
+	a = NULL;
 	i = 1;
 	while (i < ac)
 	{
@@ -65,15 +66,13 @@ t_stack	*parsing(int ac, char **av)
 		j = 0;
 		while (array[j])
 		{
-			if (check_digit(array[j]) == 0)
-				return (free_array(array), NULL);
-			if (check_overflow(array[j]) == 0)
-				return (free_array(array) ,NULL);
+			if (!check_digit(array[j]) || !check_overflow(array[j]))
+				return (free_array(array), free_stack(&a), NULL);
 			add_stack(&a, create_node((int)ft_atol(array[j])));
 			j++;
 		}
+		free_array(array);
 		i++;
 	}
-	free_array(array);
 	return (a);
 }

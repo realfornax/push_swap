@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:09 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/19 12:33:17 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/19 19:39:04 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	main(int ac, char **av)
 	t_stack	*stack;
 
 	if (ac <= 1)
-		return (ft_putstr("Error"), 0);
+		return (0);
 	stack = parsing(ac, av);
 	print_stack(stack);
 	free_stack(&stack);
