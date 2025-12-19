@@ -6,20 +6,19 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 09:16:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/18 14:22:13 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/19 13:27:02 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_stack	*create_node(unsigned int index, int content)
+t_stack	*create_node(int content)
 {
 	t_stack *node;
 
 	node = malloc(sizeof(t_stack));
 	if (!node)
 		return (NULL);
-	node->index = index;
 	node->content = content;
 	node->next = NULL;
 	node->prev = NULL;
@@ -38,19 +37,46 @@ t_stack	*last_node(t_stack *stack)
 	return (last);
 }
 
-void	push_stack(t_stack **stack, t_stack *new)
+void	free_stack(t_stack **stack)
 {
-	t_stack *tmp;
+	t_stack *head;
+	t_stack	*node;
+	t_stack *temp;
 
-	if (!new)
+	if (!stack || !*stack)
+		return ;
+	head = *stack;
+	node = *stack;
+	while (node->next != head)
+	{
+		temp = node->next;
+		free(node);
+		node = temp;
+	}
+	free(node);
+	*stack = NULL;
+}
+
+void	add_stack(t_stack **stack, t_stack *new)
+{
+	t_stack *node;
+
+	if (!new || !stack)
 		return ;
 	if (!*stack)
 	{
 		*stack = new;
-		new->prev = NULL;
-		return ;
+		new->next = new;
+		new->prev = new;
 	}
-	tmp = last_node(*stack);
-	tmp->next = new;
-	new->prev = tmp;
+	else
+	{
+		node = (*stack)->prev;
+		if (node == NULL)
+			node = *stack;
+		node->next = new; 
+		new->next = *stack;
+		new->prev = node;
+		(*stack)->prev = new;
+	}
 }

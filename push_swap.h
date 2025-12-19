@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/18 14:20:29 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/19 12:30:10 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@
 
 typedef struct s_stack
 {
-	unsigned int	index;
 	int				content;
 	struct s_stack	*next;
 	struct s_stack	*prev;
@@ -34,6 +33,12 @@ typedef struct s_stack
 # include "libft/libft.h"
 
 long	ft_atol(const char *str);
-int		parsing(int ac, char *av[]);
+t_stack	*parsing(int ac, char **av);
+
+t_stack	*create_node(int content);
+t_stack	*last_node(t_stack *stack);
+void	add_stack(t_stack **stack, t_stack *new);
+void	print_stack(t_stack *stack);
+void	free_stack(t_stack **stack);
 
 #endif

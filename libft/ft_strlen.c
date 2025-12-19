@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 14:12:29 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/12 15:07:37 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/19 09:40:06 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,9 @@
 size_t	ft_strlen(const char *str)
 {
 	size_t	i;
-	
+
+	if (!str)
+		return (0);
 	i = 0;
 	while(str[i])
 		i++;

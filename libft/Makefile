@@ -6,7 +6,7 @@
 #    By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/12 14:51:03 by oelfarsa          #+#    #+#              #
-#    Updated: 2025/12/12 15:09:22 by oelfarsa         ###   ########.fr        #
+#    Updated: 2025/12/19 09:41:17 by oelfarsa         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,6 +17,7 @@ CFLAGS = -Wall -Wextra -Werror
 SRCS = ft_putstr.c \
 		ft_strlen.c \
 		ft_substr.c \
+		ft_strdup.c \
 		ft_split.c \
 
 OBJS = $(SRCS:%.c=%.o)

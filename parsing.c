@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 08:51:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/18 12:01:37 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/19 12:37:51 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,17 @@ static int	check_digit(const char *str)
 	return (1);
 }
 
-int	parsing(int ac, char *av[])
+static int check_overflow(const char *str)
 {
+	if (ft_atol(str) > INT_MAX
+		|| ft_atol(str) < INT_MIN)
+		return (0);
+	return (1);
+}
+
+t_stack	*parsing(int ac, char **av)
+{
+	t_stack	*a;
 	char	**array;
 	int		i;
 	size_t	j;
@@ -57,15 +66,14 @@ int	parsing(int ac, char *av[])
 		while (array[j])
 		{
 			if (check_digit(array[j]) == 0)
-				return (free_array(array), 0);
-			if (ft_atol(array[j]) > INT_MAX
-				|| ft_atol(array[j]) < INT_MIN)
-				return (free_array(array), 0);
-			ft_putstr(array[j]);
+				return (free_array(array), NULL);
+			if (check_overflow(array[j]) == 0)
+				return (free_array(array) ,NULL);
+			add_stack(&a, create_node((int)ft_atol(array[j])));
 			j++;
 		}
-		free_array(array);
 		i++;
 	}
-	return (1);
+	free_array(array);
+	return (a);
 }

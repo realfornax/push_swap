@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 14:38:19 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/12 14:45:11 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/19 09:40:23 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,5 +20,6 @@ size_t	ft_strlen(const char *str);
 void	ft_putstr(const char *str);
 char	*ft_substr(const char *str, size_t start, size_t l);
 char	**ft_split(const char *str, char c);
+char	*ft_strdup(const char *str);
 
 #endif
