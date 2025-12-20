@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_stack.c                                       :+:      :+:    :+:   */
+/*   stack.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 09:16:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/19 19:40:36 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/20 12:05:05 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,10 @@ t_stack	*create_node(int content)
 	if (!node)
 		return (NULL);
 	node->content = content;
+	node->index = -1;
+	node->rank = -1;
+	node->cost = -1;
+	node->target = NULL;
 	node->next = NULL;
 	node->prev = NULL;
 	return (node);

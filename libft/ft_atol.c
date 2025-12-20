@@ -1,24 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   atoi.c                                             :+:      :+:    :+:   */
+/*   ft_atol.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/11 09:49:42 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/17 08:29:42 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/20 12:21:15 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
-
-// static int	check_overflow(int result, int digit, int sign)
-// {
-// 	if ((sign == 1 && result > (INT_MAX - digit) / 10) 
-// 	    || (sign == -1 && -result < (INT_MIN + digit) / 10))
-// 		return (1);
-// 	return (0);
-// }
+#include "libft.h"
 
 long	ft_atol(const char *str)
 {
