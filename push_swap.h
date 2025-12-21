@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/20 12:21:05 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/21 09:27:54 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,6 @@ typedef struct s_stack
 t_stack	*parsing(int ac, char **av);
 
 t_stack	*create_node(int content);
-t_stack	*last_node(t_stack *stack);
 void	add_stack(t_stack **stack, t_stack *new);
 void	print_stack(t_stack *stack);
 void	free_stack(t_stack **stack);
