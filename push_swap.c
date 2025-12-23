@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:09 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/20 12:23:23 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/23 23:19:29 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,11 +35,22 @@ void	print_stack(t_stack *stack)
 int	main(int ac, char **av)
 {
 	t_stack	*a;
+	t_stack *b;
 
+	a = NULL;
+	b = NULL;
 	if (ac <= 1)
 		return (0);
 	a = parsing(ac, av);
-	print_stack(a);
+	if (!is_sorted(a))
+	{
+		if (stack_size(a) == 2)
+			sa(&a);
+		else if (stack_size(a) == 3)
+			sort_three(&a);
+		else
+			turk(&a, &b);
+	}
 	free_stack(&a);
 	return (0);
 }

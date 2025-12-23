@@ -6,13 +6,13 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 12:06:11 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/20 12:17:46 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/23 22:32:24 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	rotate(t_stack **stack)
+static void	rotate(t_stack **stack)
 {
 	if (!stack || !*stack)
 		return ;
@@ -22,7 +22,7 @@ void	rotate(t_stack **stack)
 void	ra(t_stack **a)
 {
 	rotate(a);
-	ft_putsr("ra");
+	ft_putstr("ra");
 }
 
 void	rb(t_stack **b)

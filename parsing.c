@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 08:51:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/19 19:39:51 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/23 22:36:10 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,26 @@ static int check_overflow(const char *str)
 		|| ft_atol(str) < INT_MIN)
 		return (0);
 	return (1);
+}
+
+void	free_stack(t_stack **stack)
+{
+	t_stack *head;
+	t_stack	*node;
+	t_stack *temp;
+
+	if (!stack || !*stack)
+		return ;
+	head = *stack;
+	node = *stack;
+	while (node->next != head)
+	{
+		temp = node->next;
+		free(node);
+		node = temp;
+	}
+	free(node);
+	*stack = NULL;
 }
 
 t_stack	*parsing(int ac, char **av)

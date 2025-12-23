@@ -6,17 +6,15 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/21 09:29:17 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/21 11:57:35 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/23 22:31:11 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	detach_top(t_stack **stack)
+static void	detach_top(t_stack **stack)
 {
 	t_stack *head;
-	t_stack *node_prev;
-	t_stack *node_next;
 
 	if (!stack || !*stack)
 		return ;
@@ -25,15 +23,13 @@ void	detach_top(t_stack **stack)
 		*stack = NULL;
 	else
 	{
-		node_prev = head->prev;
-		node_next = head->next;
-		node_prev->next = node_next;
-		node_next->prev = node_prev;
-		*stack = node_next;	
+		head->prev->next = head->next;
+		head->next->prev = head->prev;
+		*stack = head->next;	
 	}
 }
 
-void	attach_top(t_stack **stack, t_stack *new)
+static void	attach_top(t_stack **stack, t_stack *new)
 {
 	t_stack *prev;
 
