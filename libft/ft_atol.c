@@ -6,11 +6,11 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/11 09:49:42 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/20 12:21:15 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/24 18:44:12 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../push_swap.h"
 
 long	ft_atol(const char *str)
 {

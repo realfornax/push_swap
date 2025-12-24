@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:09 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/23 23:19:29 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/24 18:24:42 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,11 @@ int	main(int ac, char **av)
 	if (ac <= 1)
 		return (0);
 	a = parsing(ac, av);
+	if (!a)
+	{
+		ft_putstr("Error");
+		exit(2);
+	}
 	if (!is_sorted(a))
 	{
 		if (stack_size(a) == 2)

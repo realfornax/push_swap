@@ -6,11 +6,11 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 14:42:37 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/12 14:43:02 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/24 18:44:59 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../push_swap.h"
 
 char	*ft_substr(const char *str, size_t start, size_t l)
 {
@@ -20,7 +20,7 @@ char	*ft_substr(const char *str, size_t start, size_t l)
 	if (!str)
 		return (NULL);
 	if (start >= ft_strlen(str))
-		return (malloc(0));
+		return (ft_strdup(""));
 	if (l > ft_strlen(str) - start)
 		l = ft_strlen(str) - start;
 	sub = malloc(l + 1);

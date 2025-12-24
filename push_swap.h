@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/23 23:09:05 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/24 18:46:44 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,10 +38,15 @@ typedef struct s_stack
 
 # include <unistd.h>
 # include <stdlib.h>
-# include "libft/libft.h"
+
+size_t	ft_strlen(const char *str);
+long	ft_atol(const char *str);
+void	ft_putstr(const char *str);
+char	*ft_substr(const char *str, size_t start, size_t l);
+char	**ft_split(const char *str, char c);
+char	*ft_strdup(const char *str);
 
 t_stack	*parsing(int ac, char **av);
-
 t_stack	*create_node(int content);
 void	add_stack(t_stack **stack, t_stack *new);
 void	print_stack(t_stack *stack);
@@ -60,7 +65,7 @@ void	sa(t_stack **a);
 void	pa(t_stack **a, t_stack **b);
 void	pb(t_stack **a, t_stack **b);
 
-int	stack_size(t_stack *stack);
+int		stack_size(t_stack *stack);
 t_stack	*find_max(t_stack *stack);
 t_stack	*find_min(t_stack *stack);
 void	set_cost(t_stack *a, t_stack *b);

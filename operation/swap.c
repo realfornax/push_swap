@@ -6,11 +6,11 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 08:37:32 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/23 22:33:54 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/24 19:00:21 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
 void	swap(t_stack *stack)
 {

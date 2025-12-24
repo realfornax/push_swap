@@ -6,11 +6,11 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 12:22:43 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/12 14:44:33 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/24 18:44:31 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../push_swap.h"
 
 static size_t	count_words(const char *str, char c)
 {

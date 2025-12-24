@@ -1,39 +1,39 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   rev_rotate.c                                       :+:      :+:    :+:   */
+/*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/20 12:12:34 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/23 19:06:48 by oelfarsa         ###   ########.fr       */
+/*   Created: 2025/12/20 12:06:11 by oelfarsa          #+#    #+#             */
+/*   Updated: 2025/12/24 19:00:18 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 
-static void	rev_rotate(t_stack **stack)
+static void	rotate(t_stack **stack)
 {
 	if (!stack || !*stack)
 		return ;
-	*stack = (*stack)->prev;
+	*stack = (*stack)->next;
 }
 
-void	rra(t_stack **a)
+void	ra(t_stack **a)
 {
-	rev_rotate(a);
-	ft_putstr("rra");
+	rotate(a);
+	ft_putstr("ra");
 }
 
-void	rrb(t_stack **b)
+void	rb(t_stack **b)
 {
-	rev_rotate(b);
-	ft_putstr("rrb");
+	rotate(b);
+	ft_putstr("rb");
 }
 
-void	rrr(t_stack **a, t_stack **b)
+void	rr(t_stack **a, t_stack **b)
 {
-	rev_rotate(a);
-	rev_rotate(b);
-	ft_putstr("rrr");
+	rotate(a);
+	rotate(b);
+	ft_putstr("rr");
 }

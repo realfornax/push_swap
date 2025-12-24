@@ -6,11 +6,11 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 14:06:30 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/12 15:07:57 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/24 18:44:17 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../push_swap.h"
 
 void	ft_putstr(const char *str)
 {
