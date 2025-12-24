@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/23 08:54:39 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/23 23:18:47 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/24 09:31:14 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,29 +86,58 @@ t_stack	*find_min(t_stack *stack)
 
 void	set_cost(t_stack *a, t_stack *b)
 {
-	t_stack	*current;
 	int		size_a;
 	int		size_b;
-	int		i;
+	int		cost;
 
-	current = a;
 	size_a = stack_size(a);
 	size_b = stack_size(b);
-	i = 0;
-	while (i < size_a)
+	cost = 0;
+	while (size_a--)
 	{
-		if (current->above_median)
-			current->cost = current->index;
+		a->cost = a->index;
+		if (!(a->above_median))
+			a->cost = stack_size(a) - a->index;
+		if (a->target->above_median)
+			cost = a->target->index;
 		else
-			current->cost = size_a - current->index;
-		if (current->target->above_median)
-			current->cost += current->target->index;
+			cost = size_b - a->target->index;
+		if (a->above_median == a->target->above_median)
+		{
+			if (cost > a->cost)
+				a->cost = cost;
+		}
 		else
-			current->cost += size_b - current->target->index;
-		current = current->next;
-		i++;
+			a->cost += cost;
+		a = a->next;
 	}
 }
+
+// void	set_cost(t_stack *a, t_stack *b)
+// {
+// 	t_stack	*current;
+// 	int		size_a;
+// 	int		size_b;
+// 	int		i;
+
+// 	current = a;
+// 	size_a = stack_size(a);
+// 	size_b = stack_size(b);
+// 	i = 0;
+// 	while (i < size_a)
+// 	{
+// 		if (current->above_median)
+// 			current->cost = current->index;
+// 		else
+// 			current->cost = size_a - current->index;
+// 		if (current->target->above_median)
+// 			current->cost += current->target->index;
+// 		else
+// 			current->cost += size_b - current->target->index;
+// 		current = current->next;
+// 		i++;
+// 	}
+// }
 
 t_stack	*best_match(t_stack *a_node, t_stack *b_stack)
 {
