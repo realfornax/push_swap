@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/21 09:29:17 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/24 19:00:12 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/25 16:03:44 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static void	detach_top(t_stack **stack)
 {
-	t_stack *head;
+	t_stack	*head;
 
 	if (!stack || !*stack)
 		return ;
@@ -25,13 +25,13 @@ static void	detach_top(t_stack **stack)
 	{
 		head->prev->next = head->next;
 		head->next->prev = head->prev;
-		*stack = head->next;	
+		*stack = head->next;
 	}
 }
 
 static void	attach_top(t_stack **stack, t_stack *new)
 {
-	t_stack *prev;
+	t_stack	*prev;
 
 	if (!new)
 		return ;
@@ -54,7 +54,7 @@ static void	attach_top(t_stack **stack, t_stack *new)
 
 void	pa(t_stack **a, t_stack **b)
 {
-	t_stack *node;
+	t_stack	*node;
 
 	if (!*b)
 		return ;
@@ -66,7 +66,7 @@ void	pa(t_stack **a, t_stack **b)
 
 void	pb(t_stack **a, t_stack **b)
 {
-	t_stack *node;
+	t_stack	*node;
 
 	if (!*a)
 		return ;

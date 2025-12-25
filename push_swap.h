@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/24 18:46:44 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/25 16:04:09 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,9 @@
 #  define LONG_MAX 9223372036854775807
 # endif
 
+# include <unistd.h>
+# include <stdlib.h>
+
 typedef struct s_stack
 {
 	int				content;
@@ -34,10 +37,7 @@ typedef struct s_stack
 	struct s_stack	*target;
 	struct s_stack	*next;
 	struct s_stack	*prev;
-} t_stack;
-
-# include <unistd.h>
-# include <stdlib.h>
+}	t_stack;
 
 size_t	ft_strlen(const char *str);
 long	ft_atol(const char *str);
@@ -51,6 +51,7 @@ t_stack	*create_node(int content);
 void	add_stack(t_stack **stack, t_stack *new);
 void	print_stack(t_stack *stack);
 void	free_stack(t_stack **stack);
+int		check_duplicate(t_stack *stack);
 
 void	ra(t_stack **a);
 void	rb(t_stack **b);
@@ -70,7 +71,7 @@ t_stack	*find_max(t_stack *stack);
 t_stack	*find_min(t_stack *stack);
 void	set_cost(t_stack *a, t_stack *b);
 t_stack	*best_match(t_stack *a_node, t_stack *b_stack);
-t_stack *cheapest(t_stack *stack);
+t_stack	*cheapest(t_stack *stack);
 void	set_target(t_stack *a, t_stack *b);
 void	set_position(t_stack *stack);
 void	init_push(t_stack **stack, t_stack *top, char name);

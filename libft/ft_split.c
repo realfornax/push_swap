@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 12:22:43 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/24 18:44:31 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/25 16:05:58 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,16 @@
 
 static size_t	count_words(const char *str, char c)
 {
-	size_t i;
-	size_t counter;
+	size_t	i;
+	size_t	counter;
 
 	i = 0;
 	counter = 0;
 	while (str[i])
 	{
-		if ((str[i] != c) &&
-			(str[i + 1] == c || !str[i + 1]))
-				counter++;
+		if ((str[i] != c)
+			&& (str[i + 1] == c || !str[i + 1]))
+			counter++;
 		i++;
 	}
 	return (counter);
@@ -32,7 +32,7 @@ static size_t	count_words(const char *str, char c)
 static void	free_array(char **alloc)
 {
 	size_t	i;
-	
+
 	i = 0;
 	while (alloc[i])
 	{
@@ -70,7 +70,7 @@ static char	**fill_array(char **array, const char *str, char c)
 
 char	**ft_split(const char *str, char c)
 {
-    char	**alloc;
+	char	**alloc;
 
 	if (!str)
 		return (NULL);

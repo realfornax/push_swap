@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   struct.c                                           :+:      :+:    :+:   */
+/*   node.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 09:16:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/24 19:00:06 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/25 15:57:30 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 t_stack	*create_node(int content)
 {
-	t_stack *node;
+	t_stack	*node;
 
 	node = malloc(sizeof(t_stack));
 	if (!node)
@@ -31,7 +31,7 @@ t_stack	*create_node(int content)
 
 void	add_stack(t_stack **stack, t_stack *new)
 {
-	t_stack *node;
+	t_stack	*node;
 
 	if (!new || !stack)
 		return ;
@@ -43,8 +43,28 @@ void	add_stack(t_stack **stack, t_stack *new)
 		return ;
 	}
 	node = (*stack)->prev;
-	node->next = new; 
+	node->next = new;
 	new->next = *stack;
 	new->prev = node;
 	(*stack)->prev = new;
+}
+
+void	free_stack(t_stack **stack)
+{
+	t_stack	*head;
+	t_stack	*node;
+	t_stack	*temp;
+
+	if (!stack || !*stack)
+		return ;
+	head = *stack;
+	node = *stack;
+	while (node->next != head)
+	{
+		temp = node->next;
+		free(node);
+		node = temp;
+	}
+	free(node);
+	*stack = NULL;
 }

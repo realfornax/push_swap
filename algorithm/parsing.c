@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 08:51:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/24 19:00:03 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/25 16:02:49 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,32 +43,33 @@ static int	check_digit(const char *str)
 	return (1);
 }
 
-static int check_overflow(const char *str)
+static int	check_overflow(const char *str)
 {
-	if (ft_atol(str) > INT_MAX
-		|| ft_atol(str) < INT_MIN)
+	if (ft_atol(str) > INT_MAX || ft_atol(str) < INT_MIN)
 		return (0);
 	return (1);
 }
 
-void	free_stack(t_stack **stack)
+int	check_duplicate(t_stack *stack)
 {
-	t_stack *head;
-	t_stack	*node;
-	t_stack *temp;
+	t_stack	*current;
+	t_stack	*check;
 
-	if (!stack || !*stack)
-		return ;
-	head = *stack;
-	node = *stack;
-	while (node->next != head)
+	if (!stack)
+		return (0);
+	current = stack;
+	while (current->next != stack)
 	{
-		temp = node->next;
-		free(node);
-		node = temp;
+		check = current->next;
+		while (check != stack)
+		{
+			if (current->content == check->content)
+				return (1);
+			check = check->next;
+		}
+		current = current->next;
 	}
-	free(node);
-	*stack = NULL;
+	return (0);
 }
 
 t_stack	*parsing(int ac, char **av)

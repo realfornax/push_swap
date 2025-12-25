@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 14:06:30 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/24 18:44:17 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/25 16:15:30 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@ void	ft_putstr(const char *str)
 	if (!str)
 		return ;
 	i = 0;
-	while(str[i])
+	while (str[i])
 	{
-		write(1, &str[i], 1);
+		write(2, &str[i], 1);
 		i++;
 	}
 	write(1, "\n", 1);
