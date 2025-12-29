@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/25 15:36:06 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/25 16:03:07 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/29 13:47:10 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	set_position(t_stack *stack)
 	}
 }
 
-void	set_target(t_stack *a, t_stack *b)
+void	set_target_a(t_stack *a, t_stack *b)
 {
 	t_stack	*target;
 	t_stack	*current;
@@ -80,7 +80,7 @@ void	set_target_b(t_stack *a, t_stack *b)
 	b->target = target;
 }
 
-void	set_cost(t_stack *a, t_stack *b)
+void	set_cost_a(t_stack *a, t_stack *b)
 {
 	int		size_a;
 	int		size_b;
@@ -109,7 +109,7 @@ void	set_cost(t_stack *a, t_stack *b)
 	}
 }
 
-void	init_push(t_stack **stack, t_stack *top, char name)
+void	prep_push(t_stack **stack, t_stack *top, char name)
 {
 	while (*stack != top)
 	{

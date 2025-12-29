@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:09 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/25 16:08:02 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/29 16:54:15 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@ int	main(int ac, char **av)
 	if (ac <= 1)
 		return (0);
 	a = parsing(ac, av);
-	if (!a || check_duplicate(a))
-		return (ft_putstr("Error"), 0);
+	if (!a)
+		return (print_error(), 1);
 	if (!is_sorted(a))
 	{
 		if (stack_size(a) == 2)
@@ -31,7 +31,7 @@ int	main(int ac, char **av)
 		else if (stack_size(a) == 3)
 			sort_three(&a);
 		else
-			turk(&a, &b);
+			sort_stack(&a, &b);
 	}
 	free_stack(&a);
 	return (0);
