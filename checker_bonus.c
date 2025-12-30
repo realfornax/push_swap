@@ -6,37 +6,38 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/29 16:22:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/29 18:46:15 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/30 12:37:51 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
-#include <string.h>
+#include "push_swap.h"
 
-int	is_operation(const char *str)
+void	operation(t_stack **a, t_stack **b, char *op)
 {
-	const char *operations[11];
-	int			i;
-
-	operations[0] = "sa";
-	operations[1] = "sb";
-	operations[2] = "ss";
-	operations[3] = "pa";
-	operations[4] = "pb";
-	operations[5] = "ra";
-	operations[6] = "rb";
-	operations[7] = "rr";
-	operations[8] = "rra";
-	operations[9] = "rrb";
-	operations[10] = "rrr";
-	i = 0;
-	while (i < 11)
-	{
-		if (strcmp(str, operations[i]) == 0)
-			return (1);
-		i++;
-	}
-	return (0);
+	if (!ft_strcmp(op, "sa\n"))
+		sa(a, 0);
+	else if (!ft_strcmp(op, "sb\n"))
+		sb(b, 0);
+	else if (!ft_strcmp(op, "ss\n"))
+		ss(a, b, 0);
+	else if (!ft_strcmp(op, "pa\n"))
+		pa(a, b, 0);
+	else if (!ft_strcmp(op, "pb\n"))
+		pb(a, b, 0);
+	else if (!ft_strcmp(op, "ra\n"))
+		ra(a, 0);
+	else if (!ft_strcmp(op, "rb\n"))
+		rb(b, 0);
+	else if (!ft_strcmp(op, "rr\n"))
+		rr(a, b, 0);
+	else if (!ft_strcmp(op, "rra\n"))
+		rra(a, 0);
+	else if (!ft_strcmp(op, "rrb\n"))
+		rrb(b, 0);
+	else if (!ft_strcmp(op, "rrr\n"))
+		rrr(a, b, 0);
+	else
+		print_error();
 }
 
 int	main(int ac, char **av)
@@ -47,16 +48,23 @@ int	main(int ac, char **av)
 
 	a = NULL;
 	b = NULL;
-	if (ac <= 1)
+	if (ac < 2)
 		return (0);
 	a = parsing(ac, av);
 	if (!a)
 		return (print_error(), 1);
-	
-	if (!is_sorted(a))
+	line = get_next_line(0);
+	while (line)
 	{
-		line = read(0, line, 1);
+		operation(&a, &b, line);
+		free(line);
+		line = get_next_line(0);
 	}
+	if (is_sorted(a) && stack_size(b) == 0)
+		ft_putstr("OK");
+	else
+		ft_putstr("KO");
 	free_stack(&a);
+	free_stack(&b);
 	return (0);
 }

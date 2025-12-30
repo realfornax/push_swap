@@ -6,7 +6,7 @@
 #    By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/05 12:28:23 by oelfarsa          #+#    #+#              #
-#    Updated: 2025/12/29 19:26:37 by oelfarsa         ###   ########.fr        #
+#    Updated: 2025/12/30 11:41:04 by oelfarsa         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,36 +15,51 @@ BONUS = checker
 HEADER = push_swap.h
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-SRCS = push_swap.c algorithm/algorithm.c algorithm/parsing.c algorithm/node.c \
-		algorithm/find.c algorithm/helpers.c algorithm/init.c operation/rev_rotate.c \
-		operation/rotate.c operation/swap.c operation/push.c \
-		libft/ft_atol.c libft/ft_strchr.c libft/ft_putstr.c libft/ft_split.c \
-		libft/ft_strlen.c libft/ft_substr.c libft/ft_strdup.c \
+F_SRCS = algorithm/parsing.c \
+        algorithm/node.c \
+        algorithm/helpers.c \
+        operation/push.c \
+        operation/swap.c \
+        operation/rotate.c \
+        operation/rev_rotate.c \
+        libft/ft_atol.c \
+        libft/ft_putstr.c \
+        libft/ft_split.c \
+        libft/ft_strlen.c \
+    	libft/ft_substr.c \
+        libft/ft_strdup.c \
+        libft/ft_strcmp.c
 
-# LIBFT_DIR = libft
-# LIBFT = $(LIBFT_DIR)/libft.a
+M_SRCS = push_swap.c \
+        algorithm/algorithm.c \
+        algorithm/init.c \
+        algorithm/find.c
 
-OBJS = $(SRCS:%.c=%.o)
-B_OJS = $(SRCS:%.c=%.o)
+B_SRCS = checker_bonus.c \
+        get_next_line/get_next_line.c \
+        get_next_line/get_next_line_utils.c
+
+F_OBJS = $(F_SRCS:.c=.o)
+M_OBJS = $(M_SRCS:.c=.o)
+B_OBJS = $(B_SRCS:.c=.o)
 
 all: $(NAME)
 
-# $(LIBFT):
-# 	@$(MAKE) -C $(LIBFT_DIR)
+$(NAME): $(OBJS) 
+	$(CC) $(CFLAGS) $(F_OBJS) $(M_OBJS) -o $(NAME)
 
-$(NAME): $(OBJS) $(HEADER)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
-# 	$(CC) $(CFLAGS) -I$(LIBFT_DIR) $(OBJS) $(LIBFT) -o $(NAME)
+bonus: $(BONUS)
+
+$(BONUS): $(F_OBJS) $(B_OBJS)
+	$(CC) $(CFLAGS) $(F_OBJS) $(B_OBJS) -o $(BONUS)
 
 %.o: %.c $(HEADER)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(OBJS)
-# 	@$(MAKE) clean -C $(LIBFT_DIR)
+	rm -rf $(F_OBJS) $(M_OBJS) $(B_OBJS)
 
 fclean: clean
-	rm -rf $(NAME)
-# 	@$(MAKE) fclean -C $(LIBFT_DIR)
+	rm -rf $(NAME) $(BONUS)
 
 re: fclean all

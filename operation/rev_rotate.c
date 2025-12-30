@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 12:12:34 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/24 19:00:15 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/30 10:51:19 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,21 +19,24 @@ static void	rev_rotate(t_stack **stack)
 	*stack = (*stack)->prev;
 }
 
-void	rra(t_stack **a)
+void	rra(t_stack **a, int print)
 {
 	rev_rotate(a);
-	ft_putstr("rra");
+	if (print == 1)
+		ft_putstr("rra");
 }
 
-void	rrb(t_stack **b)
+void	rrb(t_stack **b, int print)
 {
 	rev_rotate(b);
-	ft_putstr("rrb");
+	if (print == 1)
+		ft_putstr("rrb");
 }
 
-void	rrr(t_stack **a, t_stack **b)
+void	rrr(t_stack **a, t_stack **b, int print)
 {
 	rev_rotate(a);
 	rev_rotate(b);
-	ft_putstr("rrr");
+	if (print == 1)
+		ft_putstr("rrr");
 }

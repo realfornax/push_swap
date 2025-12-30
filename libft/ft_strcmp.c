@@ -1,38 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   readline_bonus.c                                   :+:      :+:    :+:   */
+/*   ft_strcmp.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/29 16:22:58 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/29 16:51:44 by oelfarsa         ###   ########.fr       */
+/*   Created: 2025/12/30 10:12:24 by oelfarsa          #+#    #+#             */
+/*   Updated: 2025/12/30 10:16:14 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-static char	*read_line(int fd, char *save)
+int	ft_strcmp(const char *str1, const char *str2)
 {
-	char	*buffer;
-	char	*tmp;
-	int		read_n;
+	size_t	i;
 
-	buffer = malloc(1 + 1);
-	if (!buffer)
-		return (NULL);
-	while (!ft_strchr(save, '\n'))
+	if (!str1 || !str2)
+		return (0);
+	i = 0;
+	while (str1[i] || str2[i])
 	{
-		read_n = read(fd, buffer, 1);
-		if (read_n == 0)
-			break ;
-		if (read_n == -1)
-			return (free(buffer), free(save), NULL);
-		buffer[read_n] = '\0';
-		tmp = save;
-		save = ft_strjoin(save, buffer);
-		free(tmp);
+		if (str1[i] != str2[i])
+			return (str1[i] - str2[i]);
+		i++;
 	}
-	free (buffer);
-	return (save);
+	return (0);
 }

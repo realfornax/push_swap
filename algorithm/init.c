@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/25 15:36:06 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/29 13:47:10 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/30 10:56:39 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,16 +116,16 @@ void	prep_push(t_stack **stack, t_stack *top, char name)
 		if (name == 'a')
 		{
 			if (top->above_median)
-				ra(stack);
+				ra(stack, 1);
 			else
-				rra(stack);
+				rra(stack, 1);
 		}
 		if (name == 'b')
 		{
 			if (top->above_median)
-				rb(stack);
+				rb(stack, 1);
 			else
-				rrb(stack);
+				rrb(stack, 1);
 		}
 	}
 }

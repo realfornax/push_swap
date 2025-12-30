@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/29 16:54:45 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/30 10:55:43 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,10 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
+
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 1
+# endif
 
 typedef struct s_stack
 {
@@ -31,11 +35,15 @@ typedef struct s_stack
 size_t	ft_strlen(const char *str);
 void	ft_putstr(const char *str);
 long	ft_atol(const char *str);
+int		ft_strcmp(const char *str1, const char *str2);
 char	*ft_substr(const char *str, size_t start, size_t l);
 char	**ft_split(const char *str, char c);
 char	*ft_strdup(const char *str);
-char	*ft_strchr(char *str, int c);
+
+size_t	ft_linelen(const char *str);
+int		ft_strchr(const char *str, int c);
 char	*ft_strjoin(const char *str1, const char *str2);
+char	*get_next_line(int fd);
 
 t_stack	*parsing(int ac, char **av);
 t_stack	*create_node(int content);
@@ -46,20 +54,20 @@ void	print_error(void);
 int		check_duplicate(t_stack *stack, int content);
 int		append_node(t_stack **a, char **array);
 
-void	ra(t_stack **a);
-void	rb(t_stack **b);
-void	rr(t_stack **a, t_stack **b);
+void	ra(t_stack **a, int print);
+void	rb(t_stack **b, int print);
+void	rr(t_stack **a, t_stack **b, int print);
 
-void	rra(t_stack **a);
-void	rrb(t_stack **b);
-void	rrr(t_stack **a, t_stack **b);
+void	rra(t_stack **a, int print);
+void	rrb(t_stack **b, int print);
+void	rrr(t_stack **a, t_stack **b, int print);
 
-void	sa(t_stack **a);
-void	sb(t_stack **b);
-void	ss(t_stack **a, t_stack **b);
+void	sa(t_stack **a, int print);
+void	sb(t_stack **b, int print);
+void	ss(t_stack **a, t_stack **b, int print);
 
-void	pa(t_stack **a, t_stack **b);
-void	pb(t_stack **a, t_stack **b);
+void	pa(t_stack **a, t_stack **b, int print);
+void	pb(t_stack **a, t_stack **b, int print);
 
 t_stack	*find_max(t_stack *stack);
 t_stack	*find_min(t_stack *stack);
@@ -77,8 +85,8 @@ t_stack	*best_match(t_stack *a_node, t_stack *b_stack);
 void	prep_push(t_stack **stack, t_stack *top, char name);
 
 void	sort_three(t_stack **a);
-void	move_a_to_b(t_stack **a, t_stack **b);
-void	move_b_to_a(t_stack **a, t_stack **b);
+void	move_to_b(t_stack **a, t_stack **b);
+void	move_to_a(t_stack **a, t_stack **b);
 void	sort_stack(t_stack **a, t_stack **b);
 
 #endif

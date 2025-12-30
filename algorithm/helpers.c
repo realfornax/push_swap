@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/23 17:17:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/29 16:54:23 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/30 09:47:17 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ int	stack_size(t_stack *stack)
 void	print_error(void)
 {
 	write(2, "Error\n", 6);
-	exit(EXIT_SUCCESS);
+	exit(EXIT_FAILURE);
 }
 
 void	free_arr(char **alloc)

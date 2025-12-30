@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 08:37:32 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/24 19:00:21 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2025/12/30 10:52:57 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,21 +23,24 @@ void	swap(t_stack *stack)
 	stack->next->content = content;
 }
 
-void	sa(t_stack **a)
+void	sa(t_stack **a, int print)
 {
 	swap(*a);
-	ft_putstr("sa");
+	if (print == 1)
+		ft_putstr("sa");
 }
 
-void	sb(t_stack **b)
+void	sb(t_stack **b, int print)
 {
 	swap(*b);
-	ft_putstr("sb");
+	if (print == 1)
+		ft_putstr("sb");
 }
 
-void	ss(t_stack **a, t_stack **b)
+void	ss(t_stack **a, t_stack **b, int print)
 {
 	swap(*a);
 	swap(*b);
-	ft_putstr("ss");
+	if (print == 1)
+		ft_putstr("ss");
 }
