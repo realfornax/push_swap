@@ -6,28 +6,16 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/23 17:17:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 16:23:25 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/08 23:57:08 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-t_stack	*last_node(t_stack *stack)
-{
-	if (!stack)
-		return (NULL);
-	while (stack->next)
-		stack = stack->next;
-	return (stack);
-}
-
 int	is_sorted(t_stack *stack)
 {
-	t_stack	*head;
-
 	if (!stack)
 		return (1);
-	head = stack;
 	while (stack->next)
 	{
 		if (stack->content > stack->next->content)
@@ -39,19 +27,17 @@ int	is_sorted(t_stack *stack)
 
 int	stack_size(t_stack *stack)
 {
-	int		i;
-	t_stack	*tmp;
+	int		counter;
 
 	if (!stack)
 		return (0);
-	i = 1;
-	tmp = stack;
-	while (tmp->next)
+	counter = 0;
+	while (stack)
 	{
-		i++;
-		tmp = tmp->next;
+		stack = stack->next;
+		counter++;
 	}
-	return (i);
+	return (counter);
 }
 
 void	print_error(void)
@@ -64,6 +50,8 @@ void	free_arr(char **alloc)
 {
 	size_t	i;
 
+	if (!alloc)
+		return ;
 	i = 0;
 	while (alloc[i])
 	{

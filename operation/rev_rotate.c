@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 12:12:34 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 16:52:40 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/09 00:06:10 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static void	rev_rotate(t_stack **stack)
 	t_stack *first;
 	t_stack	*second;
 
-	if (!stack || !(*stack)->next)
+	if (!stack || !*stack || !(*stack)->next)
 		return ;
 	second = *stack;
 	while (second->next->next)

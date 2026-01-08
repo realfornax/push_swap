@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/23 08:54:39 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 16:27:12 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/08 23:49:00 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,8 +80,7 @@ void	sort_stack(t_stack **a, t_stack **b)
 		init_nodes_a(*a, *b);
 		move_to_b(a, b);
 	}
-	if (!is_sorted(*a))
-		sort_three(a);
+	sort_three(a);
 	move_to_a(a, b);
 	set_position(*a);
 	prep_push(a, find_min(*a), 'a');

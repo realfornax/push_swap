@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 08:51:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 15:27:53 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/08 23:54:26 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int	check_duplicate(t_stack *stack, int content)
 	if (!stack)
 		return (0);
 	current = stack;
-	while (current->next)
+	while (current)
 	{
 		if (current->content == content)
 			return (1);

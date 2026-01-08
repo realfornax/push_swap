@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 12:06:11 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/30 10:52:11 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/08 23:45:05 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,17 @@
 
 static void	rotate(t_stack **stack)
 {
-	if (!stack || !*stack)
+	t_stack	*tmp;
+	t_stack	*node;
+
+	if (!stack || !*stack || !(*stack)->next)
 		return ;
+	
+	tmp = *stack;
 	*stack = (*stack)->next;
+	tmp->next = NULL;
+	node = find_last(*stack);
+	node->next = tmp;
 }
 
 void	ra(t_stack **a, int print)

@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/25 15:36:06 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/30 10:56:39 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/08 23:30:24 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,14 @@
 
 void	set_position(t_stack *stack)
 {
-	t_stack	*tmp;
 	int		i;
 	int		center;
-	int		size;
 
 	if (!stack)
 		return ;
-	tmp = stack;
-	size = stack_size(stack);
-	center = size / 2;
+	center = stack_size(stack) / 2;
 	i = 0;
-	while (i < size)
+	while (stack)
 	{
 		stack->index = i;
 		if (i <= center)
@@ -41,13 +37,9 @@ void	set_target_a(t_stack *a, t_stack *b)
 {
 	t_stack	*target;
 	t_stack	*current;
-	int		i;
-	int		size;
 
-	size = stack_size(a);
 	current = a;
-	i = 0;
-	while (i < size)
+	while (current)
 	{
 		target = best_match(current, b);
 		if (target)
@@ -55,29 +47,33 @@ void	set_target_a(t_stack *a, t_stack *b)
 		else
 			current->target = find_max(b);
 		current = current->next;
-		i++;
 	}
 }
 
 void	set_target_b(t_stack *a, t_stack *b)
 {
 	t_stack	*target;
-	int		size;
+	t_stack *current;
 	long	best;
 
-	best = LONG_MAX;
-	target = find_min(a);
-	size = stack_size(a);
-	while (size--)
+	while (b)
 	{
-		if (a->content > b->content && a->content < best)
+		best = LONG_MAX;
+		target = find_min(a);
+		current = a;
+		while (current)
 		{
-			best = a->content;
-			target = a;
+			if (current->content > b->content 
+				&& current->content < best)
+			{
+				best = current->content;
+				target = current;
+			}
+			current = current->next;
 		}
-		a = a->next;
+		b->target = target;
+		b = b->next;
 	}
-	b->target = target;
 }
 
 void	set_cost_a(t_stack *a, t_stack *b)
@@ -89,11 +85,11 @@ void	set_cost_a(t_stack *a, t_stack *b)
 	size_a = stack_size(a);
 	size_b = stack_size(b);
 	cost = 0;
-	while (size_a--)
+	while (a)
 	{
 		a->cost = a->index;
 		if (!(a->above_median))
-			a->cost = stack_size(a) - a->index;
+			a->cost = size_a - a->index;
 		if (a->target->above_median)
 			cost = a->target->index;
 		else

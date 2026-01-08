@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 08:37:32 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 15:47:13 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/08 23:38:27 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	swap(t_stack *stack)
 {
 	int	content;
 
-	if (!stack || stack->next)
+	if (!stack || !stack->next)
 		return ;
 	content = stack->content;
 	stack->content = stack->next->content;

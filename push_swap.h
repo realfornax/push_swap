@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 16:23:49 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/08 23:44:54 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,13 +47,13 @@ char	*get_next_line(int fd);
 
 t_stack	*parsing(int ac, char **av);
 t_stack	*create_node(int content);
-t_stack	*last_node(t_stack *stack);
 void	add_stack(t_stack **stack, t_stack *new);
 void	free_arr(char **alloc);
 void	free_stack(t_stack **stack);
 void	print_error(void);
 int		check_duplicate(t_stack *stack, int content);
 int		append_node(t_stack **a, char **array);
+void	add_stack(t_stack **stack, t_stack *new);
 
 void	ra(t_stack **a, int print);
 void	rb(t_stack **b, int print);
@@ -72,6 +72,7 @@ void	pb(t_stack **a, t_stack **b, int print);
 
 t_stack	*find_max(t_stack *stack);
 t_stack	*find_min(t_stack *stack);
+t_stack	*find_last(t_stack *stack);
 t_stack	*cheapest(t_stack *stack);
 int		stack_size(t_stack *stack);
 int		is_sorted(t_stack *stack);
