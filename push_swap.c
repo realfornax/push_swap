@@ -6,26 +6,11 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:09 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 00:02:59 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/09 00:43:58 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
-
-void    print_stack(t_stack *stack)
-{
-    if (!stack)
-    {
-        printf("Stack is empty\n");
-        return ;
-    }
-    while (stack)
-    {
-        printf("[%d]\n", stack->content); // Change 'content' to 'value' if that's your struct name
-        stack = stack->next;
-    }
-}
 
 int	main(int ac, char **av)
 {
