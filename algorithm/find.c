@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/25 15:38:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/25 15:59:25 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/08 15:32:02 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,9 +83,7 @@ t_stack	*best_match(t_stack *a_node, t_stack *b_stack)
 		if (current->content < a_node->content)
 		{
 			if (!target || current->content > target->content)
-			{
 				target = current;
-			}
 		}
 		current = current->next;
 		i++;

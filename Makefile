@@ -6,7 +6,7 @@
 #    By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/05 12:28:23 by oelfarsa          #+#    #+#              #
-#    Updated: 2025/12/30 11:41:04 by oelfarsa         ###   ########.fr        #
+#    Updated: 2026/01/08 16:54:00 by oelfarsa         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,7 +45,7 @@ B_OBJS = $(B_SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS) 
+$(NAME): $(F_OBJS) $(M_OBJS)
 	$(CC) $(CFLAGS) $(F_OBJS) $(M_OBJS) -o $(NAME)
 
 bonus: $(BONUS)

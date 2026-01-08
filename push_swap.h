@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/30 10:55:43 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/08 16:23:49 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ char	*get_next_line(int fd);
 
 t_stack	*parsing(int ac, char **av);
 t_stack	*create_node(int content);
+t_stack	*last_node(t_stack *stack);
 void	add_stack(t_stack **stack, t_stack *new);
 void	free_arr(char **alloc);
 void	free_stack(t_stack **stack);

@@ -6,11 +6,20 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/23 17:17:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/30 09:47:17 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/08 16:23:25 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
+t_stack	*last_node(t_stack *stack)
+{
+	if (!stack)
+		return (NULL);
+	while (stack->next)
+		stack = stack->next;
+	return (stack);
+}
 
 int	is_sorted(t_stack *stack)
 {
@@ -19,7 +28,7 @@ int	is_sorted(t_stack *stack)
 	if (!stack)
 		return (1);
 	head = stack;
-	while (stack->next != head)
+	while (stack->next)
 	{
 		if (stack->content > stack->next->content)
 			return (0);
@@ -37,10 +46,10 @@ int	stack_size(t_stack *stack)
 		return (0);
 	i = 1;
 	tmp = stack;
-	while (tmp->next != stack)
+	while (tmp->next)
 	{
-		tmp = tmp->next;
 		i++;
+		tmp = tmp->next;
 	}
 	return (i);
 }
