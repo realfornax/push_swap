@@ -6,11 +6,20 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/23 17:17:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 23:57:08 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/09 11:18:22 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
+t_stack	*find_last(t_stack *stack)
+{
+	if (!stack)
+		return (NULL);
+	while (stack->next)
+		stack = stack->next;
+	return (stack);
+}
 
 int	is_sorted(t_stack *stack)
 {

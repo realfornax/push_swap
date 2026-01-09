@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 23:44:54 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/09 11:16:43 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,6 @@
 # include <stdlib.h>
 # include <limits.h>
 
-# ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 1
-# endif
-
 typedef struct s_stack
 {
 	int				content;
@@ -29,21 +25,12 @@ typedef struct s_stack
 	int				above_median;
 	struct s_stack	*target;
 	struct s_stack	*next;
-	struct s_stack	*prev;
 }	t_stack;
 
 size_t	ft_strlen(const char *str);
 void	ft_putstr(const char *str);
 long	ft_atol(const char *str);
-int		ft_strcmp(const char *str1, const char *str2);
-char	*ft_substr(const char *str, size_t start, size_t l);
 char	**ft_split(const char *str, char c);
-char	*ft_strdup(const char *str);
-
-size_t	ft_linelen(const char *str);
-int		ft_strchr(const char *str, int c);
-char	*ft_strjoin(const char *str1, const char *str2);
-char	*get_next_line(int fd);
 
 t_stack	*parsing(int ac, char **av);
 t_stack	*create_node(int content);

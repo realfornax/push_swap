@@ -1,37 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_substr.c                                        :+:      :+:    :+:   */
+/*   ft_atol_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/12 14:42:37 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/25 16:06:21 by oelfarsa         ###   ########.fr       */
+/*   Created: 2025/12/11 09:49:42 by oelfarsa          #+#    #+#             */
+/*   Updated: 2026/01/09 11:10:53 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../checker_bonus.h"
 
-char	*ft_substr(const char *str, size_t start, size_t l)
+long	ft_atol(const char *str)
 {
 	size_t	i;
-	char	*sub;
+	int		sign;
+	long	result;
 
-	if (!str)
-		return (NULL);
-	if (start >= ft_strlen(str))
-		return (ft_strdup(""));
-	if (l > ft_strlen(str) - start)
-		l = ft_strlen(str) - start;
-	sub = malloc(l + 1);
-	if (!sub)
-		return (NULL);
 	i = 0;
-	while (str[i] && i < l)
+	result = 0;
+	sign = 1;
+	while ((str[i] >= 9 && str[i] <= 13) || (str[i] == 32))
+		i++;
+	if (str[i] == '-' || str[i] == '+')
 	{
-		sub[i] = str[start + i];
+		if (str[i] == '-')
+			sign *= -1;
 		i++;
 	}
-	sub[i] = '\0';
-	return (sub);
+	while (str[i] >= '0' && str[i] <= '9')
+	{
+		result = (result * 10) + str[i] - '0';
+		i++;
+	}
+	return (result * sign);
 }

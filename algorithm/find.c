@@ -6,20 +6,11 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/25 15:38:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 23:56:22 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/09 11:18:18 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
-t_stack	*find_last(t_stack *stack)
-{
-	if (!stack)
-		return (NULL);
-	while (stack->next)
-		stack = stack->next;
-	return (stack);
-}
 
 t_stack	*find_max(t_stack *stack)
 {

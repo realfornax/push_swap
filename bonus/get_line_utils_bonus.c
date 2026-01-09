@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*   get_line_utils_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/30 10:07:07 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/30 10:09:06 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/09 11:22:13 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../checker_bonus.h"
 
 size_t	ft_linelen(const char *str)
 {
@@ -38,6 +38,28 @@ int	ft_strchr(const char *str, int c)
 		i++;
 	}
 	return (0);
+}
+
+char	*ft_strdup(const char *str)
+{
+	size_t	i;
+	size_t	l;
+	char	*dub;
+
+	if (!str)
+		return (NULL);
+	l = ft_strlen(str);
+	dub = malloc(sizeof(char) * (l + 1));
+	if (!dub)
+		return (NULL);
+	i = 0;
+	while (i < l)
+	{
+		dub[i] = str[i];
+		i++;
+	}
+	dub[l] = '\0';
+	return (dub);
 }
 
 char	*ft_strjoin(const char *str1, const char *str2)

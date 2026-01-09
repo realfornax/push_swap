@@ -1,35 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strdup.c                                        :+:      :+:    :+:   */
+/*   ft_strlen_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/19 09:37:59 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/24 18:44:33 by oelfarsa         ###   ########.fr       */
+/*   Created: 2025/12/05 14:12:29 by oelfarsa          #+#    #+#             */
+/*   Updated: 2026/01/09 11:11:16 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../checker_bonus.h"
 
-char	*ft_strdup(const char *str)
+size_t	ft_strlen(const char *str)
 {
 	size_t	i;
-	size_t	l;
-	char	*dub;
 
 	if (!str)
-		return (NULL);
-	l = ft_strlen(str);
-	dub = malloc(sizeof(char) * (l + 1));
-	if (!dub)
-		return (NULL);
+		return (0);
 	i = 0;
-	while (i < l)
-	{
-		dub[i] = str[i];
+	while (str[i])
 		i++;
-	}
-	dub[l] = '\0';
-	return (dub);
+	return (i);
 }

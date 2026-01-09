@@ -6,11 +6,11 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/29 16:22:58 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/30 10:04:06 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/09 10:55:15 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../checker_bonus.h"
 
 static char	*read_line(int fd, char *save)
 {

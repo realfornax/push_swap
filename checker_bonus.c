@@ -6,11 +6,11 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/29 16:22:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 15:13:42 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/09 18:25:08 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "checker_bonus.h"
 
 void	operation(t_stack **a, t_stack **b, char *op)
 {

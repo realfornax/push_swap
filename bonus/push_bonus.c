@@ -1,29 +1,39 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strcmp.c                                        :+:      :+:    :+:   */
+/*   push_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/12/30 10:12:24 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/30 10:16:14 by oelfarsa         ###   ########.fr       */
+/*   Created: 2025/12/21 09:29:17 by oelfarsa          #+#    #+#             */
+/*   Updated: 2026/01/09 18:26:57 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../checker_bonus.h"
 
-int	ft_strcmp(const char *str1, const char *str2)
+static void	push(t_stack **src, t_stack **dst)
 {
-	size_t	i;
+	t_stack	*node;
 
-	if (!str1 || !str2)
-		return (0);
-	i = 0;
-	while (str1[i] || str2[i])
-	{
-		if (str1[i] != str2[i])
-			return (str1[i] - str2[i]);
-		i++;
-	}
-	return (0);
+	if (!*src)
+		return ;
+	node = *src;
+	*src = (*src)->next;
+	node->next = *dst;
+	*dst = node;
+}
+
+void	pa(t_stack **a, t_stack **b, int print)
+{
+	push(b, a);
+	if (print == 1)
+		ft_putstr("pa");
+}
+
+void	pb(t_stack **a, t_stack **b, int print)
+{
+	push(a, b);
+	if (print == 1)
+		ft_putstr("pb");
 }

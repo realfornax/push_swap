@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/25 15:36:06 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 23:30:24 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/09 18:27:58 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ void	set_target_a(t_stack *a, t_stack *b)
 void	set_target_b(t_stack *a, t_stack *b)
 {
 	t_stack	*target;
-	t_stack *current;
+	t_stack	*current;
 	long	best;
 
 	while (b)
@@ -63,8 +63,7 @@ void	set_target_b(t_stack *a, t_stack *b)
 		current = a;
 		while (current)
 		{
-			if (current->content > b->content 
-				&& current->content < best)
+			if (current->content > b->content && current->content < best)
 			{
 				best = current->content;
 				target = current;

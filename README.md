@@ -1,4 +1,4 @@
-## push_swap
+# push_swap
 
 *This project has been created as a part of the 42 curriculum by oelfarsa*
 
@@ -18,7 +18,7 @@ and then program will swap fist top 2 numbers in stack a
 
 stack is sorted now and program prints what operations did to sort this 3 numbers at sa
 
-### Operations
+## Operations
 
 - pa: push node from stack b to stack a
 - pb: push node from stack a to stack b

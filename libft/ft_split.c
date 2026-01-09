@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 12:22:43 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/25 16:05:58 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/09 11:14:14 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,30 @@ static void	free_array(char **alloc)
 		i++;
 	}
 	free(alloc);
+}
+
+static char	*ft_substr(const char *str, size_t start, size_t l)
+{
+	size_t	i;
+	char	*sub;
+
+	if (!str)
+		return (NULL);
+	if (start >= ft_strlen(str))
+		return (malloc(1));
+	if (l > ft_strlen(str) - start)
+		l = ft_strlen(str) - start;
+	sub = malloc(l + 1);
+	if (!sub)
+		return (NULL);
+	i = 0;
+	while (str[i] && i < l)
+	{
+		sub[i] = str[start + i];
+		i++;
+	}
+	sub[i] = '\0';
+	return (sub);
 }
 
 static char	**fill_array(char **array, const char *str, char c)
