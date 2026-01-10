@@ -6,14 +6,14 @@
 #    By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/05 12:28:23 by oelfarsa          #+#    #+#              #
-#    Updated: 2026/01/09 12:40:04 by oelfarsa         ###   ########.fr        #
+#    Updated: 2026/01/10 12:36:28 by oelfarsa         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = push_swap
 BONUS = checker
 HEADER = push_swap.h
-B_HEADER = checker_bonus.c
+B_HEADER = checker_bonus.h
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 M_SRCS = push_swap.c \
@@ -53,15 +53,18 @@ B_OBJS = $(B_SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(M_OBJS) $(HEADER)
-	$(CC) $(CFLAGS) $(F_OBJS) $(M_OBJS) -o $(NAME)
+$(NAME): $(M_OBJS)
+	$(CC) $(CFLAGS) $(M_OBJS) -o $(NAME)
+
+$(M_OBJS): %.o: %.c $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 bonus: $(BONUS)
 
-$(BONUS): $(B_OBJS) $(B_HEADER)
-	$(CC) $(CFLAGS) $(F_OBJS) $(B_OBJS) -o $(BONUS)
+$(BONUS): $(B_OBJS)
+	$(CC) $(CFLAGS) $(B_OBJS) -o $(BONUS)
 
-%.o: %.c
+$(B_OBJS): %.o: %.c $(B_HEADER)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

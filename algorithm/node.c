@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 09:16:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 23:35:06 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/10 10:32:45 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,8 @@ void	add_stack(t_stack **stack, t_stack *new)
 {
 	t_stack	*node;
 
-	if (!new)
-		return ;
+	// if (!new)
+		// return;
 	if (!*stack)
 	{
 		*stack = new;

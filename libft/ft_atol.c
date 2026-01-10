@@ -6,16 +6,27 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/11 09:49:42 by oelfarsa          #+#    #+#             */
-/*   Updated: 2025/12/24 18:44:12 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/10 12:21:18 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-long	ft_atol(const char *str)
+static int	check(long result, int digit, int sign, int *flag)
+{
+	if (result > (INT_MAX - digit) / 10 && sign == 1)
+		return (*flag = 1, 0);
+	else if (result > (((long)INT_MAX + 1 - digit) / 10) && sign == -1)
+		return (*flag = 1, 0);
+	*flag = 0;
+	return (1);
+}
+
+long	ft_atol(const char *str, int *flag)
 {
 	size_t	i;
 	int		sign;
+	int		digit;
 	long	result;
 
 	i = 0;
@@ -31,7 +42,10 @@ long	ft_atol(const char *str)
 	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
-		result = (result * 10) + str[i] - '0';
+		digit = str[i] - '0';
+		if (check(result, digit, sign, flag) != 1)
+			return (check(result, digit, sign, flag));
+		result = (result * 10) + digit;
 		i++;
 	}
 	return (result * sign);

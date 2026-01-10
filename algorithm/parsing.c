@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 08:51:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/08 23:54:26 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/10 12:08:43 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,12 @@ static int	check_digit(const char *str)
 	return (1);
 }
 
-static int	check_overflow(const char *str)
+static int	check_overflow(const char *str, long *content)
 {
-	if (ft_atol(str) > INT_MAX || ft_atol(str) < INT_MIN)
+	int flag;
+
+	*content = ft_atol(str, &flag);
+	if (flag)
 		return (0);
 	return (1);
 }
@@ -62,9 +65,8 @@ int	append_node(t_stack **a, char **array)
 	i = 0;
 	while (array[i])
 	{
-		if (!check_digit(array[i]) || !check_overflow(array[i]))
+		if (!check_digit(array[i]) || !check_overflow(array[i], &content))
 			return (0);
-		content = ft_atol(array[i]);
 		if (check_duplicate(*a, (int)content))
 			return (0);
 		node = create_node((int)content);
