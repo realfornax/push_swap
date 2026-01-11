@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:09 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 18:25:38 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/11 10:55:29 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,11 @@ int	main(int ac, char **av)
 
 	a = NULL;
 	b = NULL;
-	if (ac <= 1)
+	if (ac == 1)
 		return (0);
 	a = parsing(ac, av);
 	if (!a)
-		return (print_error(), 1);
+		print_error();
 	if (!is_sorted(a))
 	{
 		if (stack_size(a) == 2)

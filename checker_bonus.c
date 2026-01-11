@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/29 16:22:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 18:25:08 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/11 10:54:49 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ int	main(int ac, char **av)
 		return (0);
 	a = parsing(ac, av);
 	if (!a)
-		return (print_error(), 1);
+		print_error();
 	line = get_next_line(0);
 	while (line)
 	{

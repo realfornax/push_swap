@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing.c                                          :+:      :+:    :+:   */
+/*   sort_parsing_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 08:51:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/10 12:08:43 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/11 12:01:04 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../checker_bonus.h"
 
 static int	check_digit(const char *str)
 {
@@ -32,7 +32,7 @@ static int	check_digit(const char *str)
 
 static int	check_overflow(const char *str, long *content)
 {
-	int flag;
+	int	flag;
 
 	*content = ft_atol(str, &flag);
 	if (flag)

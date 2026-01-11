@@ -6,7 +6,7 @@
 #    By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/05 12:28:23 by oelfarsa          #+#    #+#              #
-#    Updated: 2026/01/10 12:36:28 by oelfarsa         ###   ########.fr        #
+#    Updated: 2026/01/11 10:25:25 by oelfarsa         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,36 +17,31 @@ B_HEADER = checker_bonus.h
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 M_SRCS = push_swap.c \
-        algorithm/algorithm.c \
-        algorithm/init.c \
-        algorithm/find.c \
-        algorithm/parsing.c \
-        algorithm/node.c \
-        algorithm/helpers.c \
-        operation/push.c \
-        operation/swap.c \
-        operation/rotate.c \
-        operation/rev_rotate.c \
-        libft/ft_atol.c \
-        libft/ft_putstr.c \
-        libft/ft_split.c \
-        libft/ft_strlen.c \
+        mandatory/ft_split.c \
+        mandatory/ft_utils.c \
+        mandatory/op_push.c \
+        mandatory/op_rotate.c \
+        mandatory/op_rrotate.c \
+        mandatory/op_swap.c \
+        mandatory/sort_find.c \
+        mandatory/sort_parsing.c \
+        mandatory/sort_set.c \
+        mandatory/sort_struct.c \
+        mandatory/sort_utils.c \
+        mandatory/sort.c \
 
 B_SRCS = checker_bonus.c \
+        bonus/ft_split_bonus.c \
+        bonus/ft_utils_bonus.c \
         bonus/get_line_bonus.c \
         bonus/get_line_utils_bonus.c \
-        bonus/node_bonus.c \
-        bonus/parsing_bonus.c \
-        bonus/helpers_bonus.c \
-        bonus/push_bonus.c \
-        bonus/rev_rotate_bonus.c \
-        bonus/rotate_bonus.c \
-        bonus/swap_bonus.c \
-        bonus/ft_atol_bonus.c \
-        bonus/ft_putstr_bonus.c \
-        bonus/ft_split_bonus.c \
-        bonus/ft_strcmp_bonus.c \
-        bonus/ft_strlen_bonus.c \
+        bonus/op_push_bonus.c \
+        bonus/op_rotate_bonus.c \
+        bonus/op_rrotate_bonus.c \
+        bonus/op_swap_bonus.c \
+        bonus/sort_parsing_bonus.c \
+        bonus/sort_struct_bonus.c \
+        bonus/sort_utils_bonus.c \
 
 M_OBJS = $(M_SRCS:.c=.o)
 B_OBJS = $(B_SRCS:.c=.o)

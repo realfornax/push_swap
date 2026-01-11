@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/09 10:50:17 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 11:22:22 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/11 10:26:18 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ typedef struct s_stack
 
 size_t	ft_strlen(const char *str);
 void	ft_putstr(const char *str);
-long	ft_atol(const char *str);
+long	ft_atol(const char *str, int *flag);
 int		ft_strcmp(const char *str1, const char *str2);
 char	**ft_split(const char *str, char c);
 
