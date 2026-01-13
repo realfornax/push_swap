@@ -6,13 +6,19 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/29 16:22:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/11 10:54:49 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/13 14:43:08 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 
-void	operation(t_stack **a, t_stack **b, char *op)
+static void	print_error(void)
+{
+	write(2, "Error\n", 6);
+	exit(EXIT_FAILURE);
+}
+
+static void	operation(t_stack **a, t_stack **b, char *op)
 {
 	if (!ft_strcmp(op, "sa\n"))
 		sa(a, 0);
@@ -48,7 +54,7 @@ int	main(int ac, char **av)
 
 	a = NULL;
 	b = NULL;
-	if (ac < 2)
+	if (ac == 1)
 		return (0);
 	a = parsing(ac, av);
 	if (!a)

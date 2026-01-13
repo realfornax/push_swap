@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/11 10:19:11 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/11 15:30:29 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/13 11:12:33 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,15 @@
 static int	check(long result, int digit, int sign, int *flag)
 {
 	if (sign == 1 && result > (INT_MAX - digit) / 10)
-		return (*flag = 1, 0);
+	{
+		*flag = 1;
+		return (0);
+	}
 	if (sign == -1 && result > ((long)INT_MAX + 1 - digit) / 10)
-		return (*flag = 1, 0);
+	{
+		*flag = 1;
+		return (0);
+	}
 	*flag = 0;
 	return (1);
 }

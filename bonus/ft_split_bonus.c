@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 12:22:43 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 11:11:06 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/13 11:11:30 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,19 +29,6 @@ static size_t	count_words(const char *str, char c)
 	return (counter);
 }
 
-static void	free_array(char **alloc)
-{
-	size_t	i;
-
-	i = 0;
-	while (alloc[i])
-	{
-		free(alloc[i]);
-		i++;
-	}
-	free(alloc);
-}
-
 static char	*ft_substr(const char *str, size_t start, size_t l)
 {
 	size_t	i;
@@ -50,7 +37,7 @@ static char	*ft_substr(const char *str, size_t start, size_t l)
 	if (!str)
 		return (NULL);
 	if (start >= ft_strlen(str))
-		return (malloc(1));
+		return (ft_strdup(""));
 	if (l > ft_strlen(str) - start)
 		l = ft_strlen(str) - start;
 	sub = malloc(l + 1);
@@ -85,7 +72,10 @@ static char	**fill_array(char **array, const char *str, char c)
 			i++;
 		array[j] = ft_substr(str, start, i - start);
 		if (!array[j])
-			return (free_array(array), NULL);
+		{
+			free_array(array);
+			return (NULL);
+		}
 		j++;
 	}
 	array[j] = NULL;
@@ -103,6 +93,9 @@ char	**ft_split(const char *str, char c)
 		return (NULL);
 	alloc = fill_array(alloc, str, c);
 	if (!alloc)
-		return (free_array(alloc), NULL);
+	{
+		free_array(alloc);
+		return (NULL);
+	}
 	return (alloc);
 }

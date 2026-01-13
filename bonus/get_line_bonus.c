@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   get_next_line_bonus.c                              :+:      :+:    :+:   */
+/*   get_line_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/29 16:22:58 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 10:55:15 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/13 11:17:17 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,12 @@ static char	*read_line(int fd, char *save)
 	char	*tmp;
 	int		read_n;
 
-	buffer = malloc((size_t)BUFFER_SIZE + 1);
+	buffer = malloc((size_t)1 + 1);
 	if (!buffer)
 		return (NULL);
 	while (!ft_strchr(save, '\n'))
 	{
-		read_n = read(fd, buffer, BUFFER_SIZE);
+		read_n = read(fd, buffer, 1);
 		if (read_n == 0)
 			break ;
 		if (read_n == -1)
@@ -96,7 +96,7 @@ char	*get_next_line(int fd)
 	static char	*save;
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (fd < 0)
 		return (NULL);
 	save = read_line(fd, save);
 	if (!save)

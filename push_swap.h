@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/10 11:55:00 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/13 14:43:47 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,11 +35,8 @@ char	**ft_split(const char *str, char c);
 t_stack	*parsing(int ac, char **av);
 t_stack	*create_node(int content);
 void	add_stack(t_stack **stack, t_stack *new);
-void	free_arr(char **alloc);
+void	free_array(char **alloc);
 void	free_stack(t_stack **stack);
-void	print_error(void);
-int		check_duplicate(t_stack *stack, int content);
-int		append_node(t_stack **a, char **array);
 void	add_stack(t_stack **stack, t_stack *new);
 
 void	ra(t_stack **a, int print);

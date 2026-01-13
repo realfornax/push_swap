@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   find.c                                             :+:      :+:    :+:   */
+/*   sort_find.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/25 15:38:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 11:18:18 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/13 09:39:03 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ t_stack	*find_max(t_stack *stack)
 
 	if (!stack)
 		return (NULL);
-	max = INT_MIN;
+	max = LONG_MIN;
 	node = NULL;
 	while (stack)
 	{
@@ -74,8 +74,6 @@ t_stack	*best_match(t_stack *a_node, t_stack *b_stack)
 		}
 		current = current->next;
 	}
-	if (best == LONG_MIN)
-		return (find_max(b_stack));
 	return (target);
 }
 
