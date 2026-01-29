@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/25 15:38:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/13 09:39:03 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/13 22:43:01 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,8 @@ t_stack	*best_match(t_stack *a_node, t_stack *b_stack)
 		}
 		current = current->next;
 	}
+	if (best == LONG_MIN)
+		target = find_max(b_stack);
 	return (target);
 }
 
