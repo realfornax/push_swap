@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push.c                                             :+:      :+:    :+:   */
+/*   op_push.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/21 09:29:17 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 18:28:31 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/14 15:53:52 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,16 +24,14 @@ static void	push(t_stack **src, t_stack **dst)
 	*dst = node;
 }
 
-void	pa(t_stack **a, t_stack **b, int print)
+void	pa(t_stack **a, t_stack **b)
 {
 	push(b, a);
-	if (print == 1)
-		ft_putstr("pa");
+	write(1, "pa\n", 3);
 }
 
-void	pb(t_stack **a, t_stack **b, int print)
+void	pb(t_stack **a, t_stack **b)
 {
 	push(a, b);
-	if (print == 1)
-		ft_putstr("pb");
+	write(1, "pb\n", 3);
 }

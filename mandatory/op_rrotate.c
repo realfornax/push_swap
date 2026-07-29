@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   rev_rotate.c                                       :+:      :+:    :+:   */
+/*   op_rrotate.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 12:12:34 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 18:28:40 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/15 13:07:06 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,38 +14,35 @@
 
 static void	rev_rotate(t_stack **stack)
 {
-	t_stack	*first;
-	t_stack	*second;
+	t_stack	*last;
+	t_stack	*b_last;
 
 	if (!stack || !*stack || !(*stack)->next)
 		return ;
-	second = *stack;
-	while (second->next->next)
-		second = second->next;
-	first = second->next;
-	second->next = NULL;
-	first->next = *stack;
-	*stack = first;
+	b_last = *stack;
+	while (b_last->next->next)
+		b_last = b_last->next;
+	last = b_last->next;
+	b_last->next = NULL;
+	last->next = *stack;
+	*stack = last;
 }
 
-void	rra(t_stack **a, int print)
+void	rra(t_stack **a)
 {
 	rev_rotate(a);
-	if (print == 1)
-		ft_putstr("rra");
+	write(1, "rra\n", 4);
 }
 
-void	rrb(t_stack **b, int print)
+void	rrb(t_stack **b)
 {
 	rev_rotate(b);
-	if (print == 1)
-		ft_putstr("rrb");
+	write(1, "rrb\n", 4);
 }
 
-void	rrr(t_stack **a, t_stack **b, int print)
+void	rrr(t_stack **a, t_stack **b)
 {
 	rev_rotate(a);
 	rev_rotate(b);
-	if (print == 1)
-		ft_putstr("rrr");
+	write(1, "rrr\n", 4);
 }

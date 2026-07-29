@@ -6,70 +6,103 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/29 16:22:31 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/13 14:43:08 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:20:56 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker_bonus.h"
 
-static void	print_error(void)
+
+static void	add_instru(t_instru **storage, char *instru)
 {
-	write(2, "Error\n", 6);
-	exit(EXIT_FAILURE);
+	t_instru	*node;
+	t_instru	*temp;
+
+	node = malloc(sizeof(t_instru));
+	if (!node)
+		print_error();
+	node->instru = ft_strdup(instru);
+	node->next = NULL;
+	if (!*storage)
+		*storage = node;
+	else
+	{
+		temp = *storage;
+		while (temp->next)
+			temp = temp->next;
+		temp->next = node;
+	}
 }
 
-static void	operation(t_stack **a, t_stack **b, char *op)
+static void	operation(t_instru **storage, char *op)
 {
-	if (!ft_strcmp(op, "sa\n"))
-		sa(a, 0);
-	else if (!ft_strcmp(op, "sb\n"))
-		sb(b, 0);
-	else if (!ft_strcmp(op, "ss\n"))
-		ss(a, b, 0);
-	else if (!ft_strcmp(op, "pa\n"))
-		pa(a, b, 0);
-	else if (!ft_strcmp(op, "pb\n"))
-		pb(a, b, 0);
-	else if (!ft_strcmp(op, "ra\n"))
-		ra(a, 0);
-	else if (!ft_strcmp(op, "rb\n"))
-		rb(b, 0);
-	else if (!ft_strcmp(op, "rr\n"))
-		rr(a, b, 0);
-	else if (!ft_strcmp(op, "rra\n"))
-		rra(a, 0);
-	else if (!ft_strcmp(op, "rrb\n"))
-		rrb(b, 0);
-	else if (!ft_strcmp(op, "rrr\n"))
-		rrr(a, b, 0);
-	else
-		print_error();
+	static char	*ops[11] = {"sa\n", "sb\n", "ss\n", "pa\n", "pb\n",
+			"ra\n", "rb\n", "rr\n", "rra\n", "rrb\n", "rrr\n"};
+	int			i;
+
+	i = 0;
+	while (i < 11)
+	{
+		if (!ft_strcmp(op, ops[i]))
+		{
+			add_instru(storage, op);
+			return ;
+		}
+		i++;
+	}
+	print_error();
+}
+
+void	free_instru(t_instru **storage)
+{
+	t_instru	*tmp;
+
+	while (*storage)
+	{
+		tmp = (*storage)->next;
+		free((*storage)->instru);
+		free(*storage);
+		*storage = tmp;
+	}
+}
+
+static t_instru	*read_instru(void)
+{
+	t_instru	*storage;
+	char		*line;
+
+	storage = NULL;
+	line = get_next_line(0);
+	while (line)
+	{
+		operation(&storage, line);
+		free(line);
+		line = get_next_line(0);
+	}
+	return (storage);
 }
 
 int	main(int ac, char **av)
 {
-	t_stack	*a;
-	t_stack	*b;
-	char	*line;
+	t_stack		*a;
+	t_stack		*b;
+	t_instru	*storage;
 
 	a = NULL;
 	b = NULL;
+	storage = NULL;
 	if (ac == 1)
 		return (0);
 	a = parsing(ac, av);
 	if (!a)
 		print_error();
-	line = get_next_line(0);
-	while (line)
-	{
-		operation(&a, &b, line);
-		free(line);
-		line = get_next_line(0);
-	}
+	storage = read_instru();
+	run_instru(&a, &b, storage);
+	free_instru(&storage);
 	if (is_sorted(a) && stack_size(b) == 0)
-		ft_putstr("OK");
+		ft_putstr("OK\n");
 	else
-		ft_putstr("KO");
+		ft_putstr("KO\n");
 	free_stack(&a);
 	free_stack(&b);
 	return (0);

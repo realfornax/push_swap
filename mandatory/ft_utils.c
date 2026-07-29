@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/11 10:12:23 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/13 11:16:06 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/14 15:57:50 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,21 +57,6 @@ long	ft_atol(const char *str, int *flag)
 	return (result * sign);
 }
 
-void	ft_putstr(const char *str)
-{
-	size_t	i;
-
-	if (!str)
-		return ;
-	i = 0;
-	while (str[i])
-	{
-		write(1, &str[i], 1);
-		i++;
-	}
-	write(1, "\n", 1);
-}
-
 size_t	ft_strlen(const char *str)
 {
 	size_t	i;
@@ -82,4 +67,48 @@ size_t	ft_strlen(const char *str)
 	while (str[i])
 		i++;
 	return (i);
+}
+
+char	*ft_strdup(const char *s1)
+{
+	size_t	i;
+	size_t	l;
+	char	*dup;
+
+	l = ft_strlen(s1);
+	dup = malloc(sizeof(char) * (l + 1));
+	if (!dup)
+		return (NULL);
+	i = 0;
+	while (i < l)
+	{
+		dup[i] = s1[i];
+		i++;
+	}
+	dup[l] = '\0';
+	return (dup);
+}
+
+char	*ft_substr(const char *str, size_t start, size_t l)
+{
+	size_t	i;
+	char	*sub;
+
+	if (!str)
+		return (NULL);
+	if (start >= ft_strlen(str))
+		return (ft_strdup(""));
+	if (l > ft_strlen(str) - start)
+		l = ft_strlen(str) - start;
+	sub = malloc(l + 1);
+	if (!sub)
+		return (NULL);
+	i = 0;
+	while (str[i] && i < l)
+	{
+		sub[i] = str[start + i];
+		i++;
+	}
+	sub[i] = '\0';
+	return (sub);
 }

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   init.c                                             :+:      :+:    :+:   */
+/*   sort_set.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/25 15:36:06 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 18:27:58 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/15 17:38:02 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,17 +36,15 @@ void	set_position(t_stack *stack)
 void	set_target_a(t_stack *a, t_stack *b)
 {
 	t_stack	*target;
-	t_stack	*current;
 
-	current = a;
-	while (current)
+	while (a)
 	{
-		target = best_match(current, b);
+		target = best_match(a, b);
 		if (target)
-			current->target = target;
+			a->target = target;
 		else
-			current->target = find_max(b);
-		current = current->next;
+			a->target = find_max(b);
+		a = a->next;
 	}
 }
 
@@ -54,22 +52,22 @@ void	set_target_b(t_stack *a, t_stack *b)
 {
 	t_stack	*target;
 	t_stack	*current;
-	long	best;
 
 	while (b)
 	{
-		best = LONG_MAX;
-		target = find_min(a);
+		target = NULL;
 		current = a;
 		while (current)
 		{
-			if (current->content > b->content && current->content < best)
+			if (current->content > b->content)
 			{
-				best = current->content;
-				target = current;
+				if (!target || current->content < target->content)
+					target = current;
 			}
 			current = current->next;
 		}
+		if (!target)
+			target = find_min(a);
 		b->target = target;
 		b = b->next;
 	}
@@ -79,27 +77,25 @@ void	set_cost_a(t_stack *a, t_stack *b)
 {
 	int		size_a;
 	int		size_b;
-	int		cost;
+	int		cost_b;
 
 	size_a = stack_size(a);
 	size_b = stack_size(b);
-	cost = 0;
 	while (a)
 	{
 		a->cost = a->index;
-		if (!(a->above_median))
+		if (!a->above_median)
 			a->cost = size_a - a->index;
-		if (a->target->above_median)
-			cost = a->target->index;
-		else
-			cost = size_b - a->target->index;
+		cost_b = a->target->index;
+		if (!a->target->above_median)
+			cost_b = size_b - a->target->index;
 		if (a->above_median == a->target->above_median)
 		{
-			if (cost > a->cost)
-				a->cost = cost;
+			if (cost_b > a->cost)
+				a->cost = cost_b;
 		}
 		else
-			a->cost += cost;
+			a->cost += cost_b;
 		a = a->next;
 	}
 }
@@ -111,16 +107,16 @@ void	prep_push(t_stack **stack, t_stack *top, char name)
 		if (name == 'a')
 		{
 			if (top->above_median)
-				ra(stack, 1);
+				ra(stack);
 			else
-				rra(stack, 1);
+				rra(stack);
 		}
 		if (name == 'b')
 		{
 			if (top->above_median)
-				rb(stack, 1);
+				rb(stack);
 			else
-				rrb(stack, 1);
+				rrb(stack);
 		}
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 08:51:54 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/13 14:41:50 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/15 14:35:25 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,8 @@ static int	append_node(t_stack **a, char **array)
 	int		i;
 
 	i = 0;
+	if (!array[i])
+		return (0);
 	while (array[i])
 	{
 		if (!check_digit(array[i]) || !check_overflow(array[i], &content))

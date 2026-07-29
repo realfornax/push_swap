@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   swap_bonus.c                                       :+:      :+:    :+:   */
+/*   op_swap_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 08:37:32 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 11:00:59 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:17:04 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,24 +23,18 @@ void	swap(t_stack *stack)
 	stack->next->content = content;
 }
 
-void	sa(t_stack **a, int print)
+void	sa(t_stack **a)
 {
 	swap(*a);
-	if (print == 1)
-		ft_putstr("sa");
 }
 
-void	sb(t_stack **b, int print)
+void	sb(t_stack **b)
 {
 	swap(*b);
-	if (print == 1)
-		ft_putstr("sb");
 }
 
-void	ss(t_stack **a, t_stack **b, int print)
+void	ss(t_stack **a, t_stack **b)
 {
 	swap(*a);
 	swap(*b);
-	if (print == 1)
-		ft_putstr("ss");
 }

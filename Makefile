@@ -31,6 +31,7 @@ M_SRCS = push_swap.c \
         mandatory/sort.c \
 
 B_SRCS = checker_bonus.c \
+        checker_utils_bonus.c \
         bonus/ft_split_bonus.c \
         bonus/ft_utils_bonus.c \
         bonus/get_line_bonus.c \

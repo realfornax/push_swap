@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 12:28:16 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/13 14:43:47 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/16 13:44:36 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,9 @@ typedef struct s_stack
 }	t_stack;
 
 size_t	ft_strlen(const char *str);
-void	ft_putstr(const char *str);
 long	ft_atol(const char *str, int *flag);
+char	*ft_strdup(const char *s1);
+char	*ft_substr(const char *str, size_t start, size_t l);
 char	**ft_split(const char *str, char c);
 
 t_stack	*parsing(int ac, char **av);
@@ -39,20 +40,20 @@ void	free_array(char **alloc);
 void	free_stack(t_stack **stack);
 void	add_stack(t_stack **stack, t_stack *new);
 
-void	ra(t_stack **a, int print);
-void	rb(t_stack **b, int print);
-void	rr(t_stack **a, t_stack **b, int print);
+void	ra(t_stack **a);
+void	rb(t_stack **b);
+void	rr(t_stack **a, t_stack **b);
 
-void	rra(t_stack **a, int print);
-void	rrb(t_stack **b, int print);
-void	rrr(t_stack **a, t_stack **b, int print);
+void	rra(t_stack **a);
+void	rrb(t_stack **b);
+void	rrr(t_stack **a, t_stack **b);
 
-void	sa(t_stack **a, int print);
-void	sb(t_stack **b, int print);
-void	ss(t_stack **a, t_stack **b, int print);
+void	sa(t_stack **a);
+void	sb(t_stack **b);
+void	ss(t_stack **a, t_stack **b);
 
-void	pa(t_stack **a, t_stack **b, int print);
-void	pb(t_stack **a, t_stack **b, int print);
+void	pa(t_stack **a, t_stack **b);
+void	pb(t_stack **a, t_stack **b);
 
 t_stack	*find_max(t_stack *stack);
 t_stack	*find_min(t_stack *stack);

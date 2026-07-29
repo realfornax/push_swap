@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/09 10:50:17 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/13 14:43:25 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/14 14:17:59 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,12 @@ typedef struct s_stack
 	struct s_stack	*target;
 	struct s_stack	*next;
 }	t_stack;
+
+typedef struct s_instru
+{
+	char				*instru;
+	struct s_instru		*next;
+}	t_instru;
 
 size_t	ft_strlen(const char *str);
 void	ft_putstr(const char *str);
@@ -50,19 +56,23 @@ int		stack_size(t_stack *stack);
 int		is_sorted(t_stack *stack);
 void	free_array(char **alloc);
 
-void	ra(t_stack **a, int print);
-void	rb(t_stack **b, int print);
-void	rr(t_stack **a, t_stack **b, int print);
+void	run_instru(t_stack **a, t_stack **b, t_instru *storage);
+void	execute(t_stack **a, t_stack **b, t_instru *storage);
+void	print_error(void);
 
-void	rra(t_stack **a, int print);
-void	rrb(t_stack **b, int print);
-void	rrr(t_stack **a, t_stack **b, int print);
+void	ra(t_stack **a);
+void	rb(t_stack **b);
+void	rr(t_stack **a, t_stack **b);
 
-void	sa(t_stack **a, int print);
-void	sb(t_stack **b, int print);
-void	ss(t_stack **a, t_stack **b, int print);
+void	rra(t_stack **a);
+void	rrb(t_stack **b);
+void	rrr(t_stack **a, t_stack **b);
 
-void	pa(t_stack **a, t_stack **b, int print);
-void	pb(t_stack **a, t_stack **b, int print);
+void	sa(t_stack **a);
+void	sb(t_stack **b);
+void	ss(t_stack **a, t_stack **b);
+
+void	pa(t_stack **a, t_stack **b);
+void	pb(t_stack **a, t_stack **b);
 
 #endif

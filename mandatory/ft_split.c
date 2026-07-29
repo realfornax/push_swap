@@ -6,7 +6,7 @@
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/11 10:12:07 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/13 11:13:52 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/14 15:56:59 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,30 +27,6 @@ static size_t	count_words(const char *str, char c)
 		i++;
 	}
 	return (counter);
-}
-
-static char	*ft_substr(const char *str, size_t start, size_t l)
-{
-	size_t	i;
-	char	*sub;
-
-	if (!str)
-		return (NULL);
-	if (start >= ft_strlen(str))
-		return (malloc(1));
-	if (l > ft_strlen(str) - start)
-		l = ft_strlen(str) - start;
-	sub = malloc(l + 1);
-	if (!sub)
-		return (NULL);
-	i = 0;
-	while (str[i] && i < l)
-	{
-		sub[i] = str[start + i];
-		i++;
-	}
-	sub[i] = '\0';
-	return (sub);
 }
 
 static char	**fill_array(char **array, const char *str, char c)
@@ -95,7 +71,7 @@ char	**ft_split(const char *str, char c)
 	if (!alloc)
 	{
 		free_array(alloc);
-		return(NULL);
+		return (NULL);
 	}
 	return (alloc);
 }

@@ -33,7 +33,7 @@ int	main(int ac, char **av)
 	if (!is_sorted(a))
 	{
 		if (stack_size(a) == 2)
-			sa(&a, 1);
+			sa(&a);
 		else if (stack_size(a) == 3)
 			sort_three(&a);
 		else

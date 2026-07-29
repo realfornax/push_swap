@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   rotate.c                                           :+:      :+:    :+:   */
+/*   op_rotate.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 12:06:11 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 18:28:17 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/14 15:52:02 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,24 +26,21 @@ static void	rotate(t_stack **stack)
 	node->next = tmp;
 }
 
-void	ra(t_stack **a, int print)
+void	ra(t_stack **a)
 {
 	rotate(a);
-	if (print == 1)
-		ft_putstr("ra");
+	write(1, "ra\n", 3);
 }
 
-void	rb(t_stack **b, int print)
+void	rb(t_stack **b)
 {
 	rotate(b);
-	if (print == 1)
-		ft_putstr("rb");
+	write(1, "rb\n", 3);
 }
 
-void	rr(t_stack **a, t_stack **b, int print)
+void	rr(t_stack **a, t_stack **b)
 {
 	rotate(a);
 	rotate(b);
-	if (print == 1)
-		ft_putstr("rr");
+	write(1, "rr\n", 3);
 }

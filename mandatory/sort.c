@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   algorithm.c                                        :+:      :+:    :+:   */
+/*   sort.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: oelfarsa <oelfarsa@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/23 08:54:39 by oelfarsa          #+#    #+#             */
-/*   Updated: 2026/01/09 18:28:06 by oelfarsa         ###   ########.fr       */
+/*   Updated: 2026/01/14 15:26:59 by oelfarsa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	move_to_a(t_stack **a, t_stack **b)
 		set_position(*b);
 		set_target_b(*a, *b);
 		prep_push(a, (*b)->target, 'a');
-		pa(a, b, 1);
+		pa(a, b);
 	}
 }
 
@@ -40,20 +40,20 @@ void	move_to_b(t_stack **a, t_stack **b)
 	if (node->above_median && node->target->above_median)
 	{
 		while (*a != node && *b != node->target)
-			rr(a, b, 1);
+			rr(a, b);
 		set_position(*a);
 		set_position(*b);
 	}
 	if (!(node->above_median) && !(node->target->above_median))
 	{
 		while (*a != node && *b != node->target)
-			rrr(a, b, 1);
+			rrr(a, b);
 		set_position(*a);
 		set_position(*b);
 	}
 	prep_push(a, node, 'a');
 	prep_push(b, node->target, 'b');
-	pb(a, b, 1);
+	pb(a, b);
 }
 
 void	sort_three(t_stack **a)
@@ -62,19 +62,19 @@ void	sort_three(t_stack **a)
 
 	node = find_max(*a);
 	if (*a == node)
-		ra(a, 1);
+		ra(a);
 	else if ((*a)->next == node)
-		rra(a, 1);
+		rra(a);
 	if ((*a)->content > (*a)->next->content)
-		sa(a, 1);
+		sa(a);
 }
 
 void	sort_stack(t_stack **a, t_stack **b)
 {
 	if (stack_size(*a) > 3 && !is_sorted(*a))
-		pb(a, b, 1);
+		pb(a, b);
 	if (stack_size(*a) > 3 && !is_sorted(*a))
-		pb(a, b, 1);
+		pb(a, b);
 	while (stack_size(*a) > 3 && !is_sorted(*a))
 	{
 		init_nodes_a(*a, *b);
